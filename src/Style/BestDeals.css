@@ -1,0 +1,375 @@
+:root {
+    --font-color: #9c9c9c;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+    --component-size: 420px;
+    --mask-size: 80px;
+    --speed: 3s;
+    --border-offset: 8px;
+    --background-color: #89cb66;
+}
+
+
+.myBestDealsSwiper {
+    width: 100%;
+    height: 100%;
+}
+
+.BestDeals {
+    width: 100%;
+    height: 70vh;
+    margin-bottom: 40px;
+    /* margin-top: 2rem; */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.BestDeals-title h1 {
+    font-family: Montserrat, Helvetica, sans-serif;
+    color: var(--navbar-color);
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+.BestDeals-title {
+     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+.BestDeals-title .hr {
+    width: 80%;
+    background-color: var(--primar-color);
+    height: 2px;
+    margin: 0.5rem auto;
+}
+
+.myBestDealsSwiper .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.main-swiper-BestDeals {
+    background:
+        linear-gradient(to right, rgba(44, 53, 61, 0.9), rgba(28, 240, 215, 0.8)),
+        url("../Assetes/CHD-banner2.PNG") no-repeat right;
+
+    background-size: cover, 50%;
+    background-position: center, right;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+.BestDeals-swiper-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    text-align: center;
+    padding: 20px 20px;
+}
+
+
+.BestDeals-swiper-text h1 {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 2.5rem;
+    color: white;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.BestDeals-swiper-text p {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: 200;
+    margin-bottom: 1rem;
+    text-transform: none;
+}
+
+
+
+.BestDeals-swiper-button button {
+    font-family: Montserrat, Helvetica, sans-serif;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    width: auto;
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    animation: bounce 1s forwards;
+    text-transform: none;
+}
+
+.BestDeals-swiper-button button:hover {
+    opacity: 0.7;
+    scale: 1.051;
+    transition: background-color 0.3s ease, opacity 0.3s ease, scale 0.3s ease;
+}
+
+
+.swipers-BestDeals-button-next,
+.swipers-BestDeals-button-prev {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    cursor: pointer;
+    background-color: var(--navbar-color);
+    padding: 5px 12px;
+    border-radius: 50%;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+}
+
+.BestDeals:hover .swipers-BestDeals-button-next,
+.BestDeals:hover .swipers-BestDeals-button-prev {
+    opacity: 1;
+}
+
+
+.swipers-BestDeals-button-next {
+    right: 10px;
+    border-radius: 50%;
+}
+
+.swipers-BestDeals-button-prev {
+    left: 10px;
+    border-radius: 50%;
+}
+
+.swipersicon-BestDeals {
+    color: white;
+    font-size: 2rem;
+}
+
+
+/*---------------- animation focus-------------------------- */
+
+/* <style> */
+/* .focus   @keyframes mask-move  @keyframes mask-inner-move  .focus--mask   .focus:after */
+
+@keyframes mask-move {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(300px);
+        /* 420 - 50 par exemple */
+    }
+}
+
+@keyframes mask-inner-move {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-300px);
+        /* même valeur en négatif */
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+
+.focus {
+    font-size: 7rem;
+    /* width: 420px; */
+    text-transform: uppercase;
+    color: white;
+    letter-spacing: 0.2rem;
+    line-height: 1;
+    position: relative;
+    width: var(--component-size);
+}
+
+.focus::before {
+    content: 'Focus';
+    filter: blur(3px);
+}
+
+.focus::after {
+    content: '';
+    position: absolute;
+    width: var(--mask-size);
+    height: calc(100% + var(--border-offset));
+    top: calc(-1 * var(--border-offset) / 2);
+    left: 0;
+    border-top: 2px solid white;
+    border-bottom: 2px solid white;
+    animation: mask-move var(--speed) linear infinite alternate;
+}
+
+.focus--mask {
+    overflow: hidden;
+    position: absolute;
+    width: var(--mask-size);
+    height: 7rem;
+    top: 0;
+    left: 0;
+    background: var(--background-color);
+    animation: mask-move var(--speed) linear infinite alternate;
+}
+
+.focus--mask-inner {
+    animation: mask-inner-move var(--speed) linear infinite alternate;
+}
+
+
+/* </style> */
+
+
+
+
+
+@media (max-width: 1200px) {
+    .main-swiper-BestDeals {
+        background-size: cover, 60%;
+    }
+}
+
+@media (max-width: 900px) {
+
+
+
+
+    @keyframes mask-move {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(calc(179px - 50px));
+        }
+    }
+
+    @keyframes mask-inner-move {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(calc(-1 * (179px - 50px)));
+        }
+    }
+
+
+    .focus {
+        font-size: 3rem;
+        text-transform: uppercase;
+        color: white;
+        letter-spacing: 0.2rem;
+        line-height: 1;
+        position: relative;
+        width: 179px;
+    }
+
+
+
+    .focus::after {
+        content: '';
+        position: absolute;
+        width: 50px;
+        height: calc(100% + 8px);
+        top: calc(-1 * 8px / 2);
+        left: 0;
+        border-top: 2px solid white;
+        border-bottom: 2px solid white;
+        animation: mask-move var(--speed) linear infinite alternate;
+    }
+
+    .focus--mask {
+        overflow: hidden;
+        position: absolute;
+        width: 50px;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background: var(--background-color);
+        animation: mask-move var(--speed) linear infinite alternate;
+    }
+
+
+
+
+    .BestDeals-title h1 {
+        font-size: 1.5rem;
+    }
+
+    /* .BestDeals {
+        width: 100%;
+        height: 50vh;
+    } */
+    .BestDeals-swiper-text h1 {
+        font-size: 1.5rem;
+        color: white;
+        font-weight: 500;
+        margin-bottom: 2rem;
+    }
+
+    .BestDeals-swiper-text p {
+        font-size: 15px;
+        color: white;
+        font-weight: 200;
+        margin-bottom: 2rem;
+    }
+
+    .BestDeals-swiper-button button {
+        padding: 0.5rem 2rem;
+        border-radius: 10px;
+        border: none;
+        font-size: 1rem;
+        background-color: var(--button-color);
+        color: white;
+    }
+
+    .BestDeals-swiper-button button:hover {
+        transform: scale(1.1);
+        background-color: white;
+        color: var(--primar-color);
+    }
+}
+
+@media (max-width: 800px) {
+    .BestDeals {
+        width: 100%;
+        height: 50vh;
+    }
+
+    .main-swiper-BestDeals {
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+@media (max-width: 400px) {
+    .BestDeals-swiper-text p {
+        margin-bottom: 0rem;
+    }
+}

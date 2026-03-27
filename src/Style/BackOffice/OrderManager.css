@@ -1,0 +1,302 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+.ProductManagerContent {
+    width: 100%;
+    background-color: white;
+    /* min-height: 100vh; */
+    /* height: 100%; */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.OrderManagerHeader {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 10px;
+    /* background-color: #9c9c9c; */
+}
+
+.Btn_content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.ProductManagerContent .ligne {
+    width: 100%;
+    background-color: var(--primar-color);
+    height: 1px;
+    margin: 0 auto;
+}
+
+
+
+/* ✅ ---------------------InputSeach----------------------- */
+
+
+.OrderManagerHeader .input-searchProduct {
+    /* position: relative; */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 500px;
+    min-width: 200px;
+    min-height: 40px;
+    height: 40px;
+    background-color: white;
+    border: 1px solid grey;
+    border-radius: 50px;
+    margin-right: 10px;
+}
+
+.input-search-contentProduct1 {
+    display: none;
+}
+
+.OrderManagerHeader .input-searchProduct input::placeholder {
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.OrderManagerHeader .input-searchProduct input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    /* border: 1px solid grey; */
+    border-radius: 50px 0px 0px 50px;
+    padding-left: 25px;
+    text-transform: none;
+}
+
+.OrderManagerHeader .input-searchProduct button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-right: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    height: 100%;
+    border-radius: 0px 10px 10px 0px;
+    background-color: transparent;
+    border: none;
+    border-left: none;
+    color: aqua;
+    cursor: pointer;
+}
+
+
+/* ✅ ---------------------menu Category blog----------------------- */
+.menuCategory-Content {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    overflow-y: hidden;
+    overflow-x: auto;
+}
+
+
+.menuCategory-Content .menuCategory {
+    min-width: 120px;
+    background-color: var(--primar-color);
+    padding: 5px;
+    border-left: 1px solid var(--font-color2);
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.menuCategory-Content .menuCategoryfocus {
+    width: 120px;
+    background-color: var(--header-color);
+    color: white;
+    padding: 5px;
+    border-left: 1px solid var(--font-color2);
+}
+
+.menuCategory-Content .menuCategory:hover {
+    scale: 1.02;
+    cursor: pointer;
+    border-right: 1px solid var(--font-color2);
+}
+
+
+/* -----------------------Table------------------------------------------------------ */
+
+.productListContent {
+    position: relative;
+    overflow: auto;
+}
+
+.productListContent table {
+    width: auto;
+    table-layout: auto !important;
+    border-collapse: collapse;
+    margin: 20px 0;
+    z-index: -100;
+
+}
+
+.productListContent th,
+.productListContent td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap;
+    /* <-- empêche le retour à la ligne */
+    max-width: none !important;
+    /* <-- retire toute limite de largeur */
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+.productListContent td .satus {
+    background-color: #09757A;
+    padding: 5px;
+    color: white;
+    border-radius: 5px;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.productListContent th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+.productListContent tr .btn_product {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.productListContent tr:hover {
+    background-color: var(--font-color1);
+}
+
+.productListContent table .vide {
+    text-align: center;
+    font-weight: bold;
+    color: red;
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+/* menu----------------------------------------------------------------------- */
+.productoption {
+    width: 10px;
+}
+
+.EllipsisVerticalmenu {
+    background-color: var(--header-color);
+    cursor: pointer;
+    color: white;
+    border-radius: 5px;
+}
+
+.Productmenu {
+    position: relative;
+}
+
+.productmenulist {
+    width: 200px;
+    position: absolute;
+    right: -2px;
+    left: auto;
+    background-color: var(--font-color);
+    border-radius: 10px;
+    color: black;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    overflow: hidden;
+}
+
+.productmenulist li {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.productmenulist li:hover {
+    background-color: var(--header-color);
+    color: white;
+}
+
+.deleteIcon span {
+    padding-right: 5px;
+    color: red;
+}
+
+.publishIcon span {
+    padding-right: 5px;
+    color: var(--font-color2);
+    color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 1000px) {
+
+    .OrderManagerHeader {
+        justify-content: center;
+    }
+
+    .OrderManagerHeader .input-searchProduct {
+        width: 100%;
+    }
+    .OrderManagerHeader .input-search-contentProduct {
+        width: 100%;
+    }
+
+    .productListContent table {
+        min-width: 1000px;
+
+    }
+
+    .productmenulist {
+        background-color: var(--font-color);
+    }
+
+    .publishIcon span {
+        color: white;
+    }
+
+    .flterProduct select {
+        padding: 5px;
+        margin-left: 5px;
+    }
+
+    .ProductManagerContent .ligne {
+        height: 2px;
+    }
+}

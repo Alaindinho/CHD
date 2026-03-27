@@ -1,0 +1,121 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-cart: #a09d9d34;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --header-color2: #0aa0a8;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+    --filter-color: #e3f2fd;
+}
+
+.faq-container {
+    padding: 20px;
+    padding-top: 250px;
+    max-width: 800px;
+    margin: 50px auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fdfdfd;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.faq-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--header-color);
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+    /* Violet profond */
+}
+
+.faq-intro {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #555;
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+}
+
+.faq-list {
+    border-top: 2px solid var(--header-color);
+}
+
+.faq-item {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.faq-item:hover {
+    background: #f9f6ff;
+    /* Violet très clair */
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--header-color);
+    font-size: 1.1rem;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.faq-icon {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #d4af37;
+    /* Doré */
+}
+
+.faq-answer {
+    margin-top: 10px;
+    color: #444;
+    line-height: 1.6;
+    padding-left: 10px;
+    border-left: 3px solid #d4af37;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+    /* accent doré */
+}
+
+.faq-item.active .faq-question {
+    color: #d4af37;
+    /* Question ouverte en doré */
+}
+
+@media (max-width: 900px) {
+    .faq-container {
+        padding: 10px;
+        padding-top: 200px;
+        max-width: 100%;
+        margin: 0 10px;
+    }
+
+    .faq-title {
+        font-size: 1.3rem;
+    }
+
+    .faq-intro {
+        font-size: 0.8rem;
+        margin-bottom: 20px;
+    }
+
+    .faq-list {
+        border-top: 1.5px solid var(--header-color);
+    }
+
+    .faq-question {
+        font-size: 1rem;
+
+    }
+
+    .faq-answer {
+        font-size: 1rem;
+    }
+
+}

@@ -1,0 +1,27 @@
+
+/* SwiperAccessories.css */
+
+/* Conteneur pour le swiper */
+.SwiperAccessories {
+    width: 100%;              /* Largeur complète du parent */
+    height: 100%;             /* Hauteur complète du parent */
+    overflow: hidden;         /* S'assurer qu'aucun contenu déborde */
+    position: relative;
+}
+
+/* Style des images dans le swiper */
+.SwiperAccessoriesImages {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.SwiperAccessoriesImages img {
+    width: 100%;             /* Remplir la largeur du conteneur */
+    height: 100%;            /* Remplir la hauteur du conteneur */
+    object-fit: cover;       /* Assurer que l'image couvre l'espace sans déformation */
+}
+.mySwiperAccessories {
+    margin: 0;                /* Retirer toute marge éventuelle */
+    padding: 0;               /* Retirer toute marge interne éventuelle */
+}

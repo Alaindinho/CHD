@@ -1,0 +1,461 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+/* ✅ Fond semi-transparent couvrant toute la page */
+.modal-overlayUserOfProfile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* ✅ Contenu de la popup */
+.modal-contentUserOfProfile {
+    position: relative;
+    background: white;
+    padding:20px 20px 40px 20px;
+    border-radius: 10px;
+    width: 80%;
+    height: 90vh;
+    /* text-align: center; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+/* ✅ ---------------------InputSeach----------------------- */
+
+.contentSeachUser{
+    position: sticky;
+    top: 0px;
+    background-color: var(--font-color1);
+    width: 100%;
+    height: 30vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    border-radius: 0 0 20px 20px;
+}
+.contentSeachUser form{
+    width: 100%;
+}
+.input-search-contentUser {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+
+.input-searchUser {
+    /* position: relative; */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 500px;
+    min-width: 200px;
+    height: 40px;
+    background-color: white;
+    border: 1px solid grey;
+    border-radius: 50px;
+    margin-right: 10px;
+}
+
+.input-searchUser input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    /* border: 1px solid grey; */
+    border-radius: 50px 0px 0px 50px;
+    padding-left: 25px;
+    text-transform: none;
+}
+.input-searchUser input::placeholder {
+   font-family: Montserrat, Helvetica, sans-serif;
+    font-size: .8rem;
+}
+
+.input-searchUser button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-right: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    height: 100%;
+    border-radius: 0px 10px 10px 0px;
+    background-color: transparent;
+    border: none;
+    border-left: none;
+    color: aqua;
+    cursor: pointer;
+}
+
+
+.suggestion-searchUser {
+    position: absolute;
+    top: 50px;
+    background-color: white;
+    border-radius: 10px;
+    color: var(--navbar-color);
+    width: 40%;
+}
+
+.suggestion-searchUser::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 10px 10px;
+    border-style: solid;
+    border-color: transparent transparent rgb(255, 255, 255) transparent;
+}
+
+/* Styles pour la classe 'empty' */
+.suggestion-searchUser.empty::before {
+    display: none;
+}
+
+.suggestion-searchUser li {
+    border-bottom: 0 solid var(--navbar-color);
+    text-align: start;
+    padding: 10px 10px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--navbar-color);
+}
+
+.suggestion-searchUser li:hover {
+    background-color: var(--primar-color);
+    border-radius: 10px;
+}
+.SeachQuery{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 50px;
+    margin-bottom: 0;
+    height: 100%;
+    padding: 10px;
+    
+}
+.contentuserinfo{
+    /* background-color: #efbb20; */
+    overflow: auto;
+}
+
+
+.contentuserinfo table {
+    width: 100%;
+    border-collapse: collapse; /* Permet de fusionner les bordures */
+}
+
+th, td {
+    border: 1px solid var(--font-color); /* Ajoute une bordure de 1px solide */
+    padding: 8px; /* Ajoute un peu d’espace pour l’esthétique */
+    text-align: left; /* Alignement du texte */
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+th {
+    background-color: var(--primar-color); /* Ajoute un fond aux en-têtes */
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+.contentuserinfo table tbody tr:hover{
+    background-color: rgba(182, 212, 236, 0.644);
+}
+.contentuserinfo table .trashcontent{
+    text-align: center;
+}
+.contentuserinfo table .trashcontent span{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.Btn_userAdd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    width: 100%;
+    min-width: 140px;
+    /* Empêche le bouton de rétrécir */
+    height: 40px;
+    font-size: 14px;
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    position: relative;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.Btn_userAdd:disabled {
+    opacity: 0.7;
+}
+
+.Btn_userAdd .btn-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.Btn_userAdd .btn-text {
+    white-space: nowrap;
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+/* Réserve toujours la place du loader même s’il est vide */
+.btn-loader {
+    width: 10px;
+    height: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+/* --------------------------ListUser------------- */
+.ListUser{
+    margin: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    max-height: 60vh;
+    width: 100%;
+    background-color: var(--font-color1);
+    border-radius: 10px;
+}
+.ListUser h1{
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+.ListUser .ListUserContent{
+    margin: 80px 0;
+    background-color: var(--font-color1);
+}
+
+
+.ListUserContent table {
+    width: 100%;
+    border-collapse: collapse; /* Permet de fusionner les bordures */
+}
+
+th, td {
+    border: 1px solid var(--font-color); /* Ajoute une bordure de 1px solide */
+    padding: 8px; /* Ajoute un peu d’espace pour l’esthétique */
+    text-align: left; /* Alignement du texte */
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+th {
+    background-color: var(--primar-color); /* Ajoute un fond aux en-têtes */
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+.ListUserContent table tbody tr:hover{
+    background-color: var(--header-color);
+}
+.ListUserContent table .trashcontent{
+    text-align: center;
+}
+.ListUserContent table .trashcontent span{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.ListUserContent table .trash{
+    cursor: pointer;
+    color: red; 
+}
+.ListUserContent table .trash:hover{
+    scale: 1.8;
+    color: red;
+}
+.ListUserContent table .vide{
+    text-align: center;
+    font-weight: bold;
+    color: red;
+}
+
+.static-content{
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    background-color: var(--font-color1);
+    border-radius: 20px 20px 0 0;
+}
+.closeModalUserOfProfile {
+    position: relative;
+    top: 0;
+    margin-left: auto;
+    background-color: var(--primar-color);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    border: none;
+    z-index: 1001; /* Assurez-vous qu'il reste au-dessus */
+}
+.static-content .ProfilName{
+    position: relative;
+    top: 0;
+    margin-right: auto;
+    background-color: var(--primar-color);
+    color: white;
+    border-radius: 20px;
+    padding: 10px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+}
+.static-content .ProfilName span{
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+
+
+/* ✅ Mais réactive les clics à l’intérieur de la modal */
+.modal-contentUserOfProfile {
+    pointer-events: auto;
+}
+
+/* ✅ Désactive complètement le scroll */
+.no-scroll {
+    overflow: hidden !important;
+    height: 100vh !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 1000px) {
+    .modal-contentUserOfProfile {
+        padding:10px 10px 10px 10px;
+        border-radius: 10px;
+        width: 95%;
+    }
+
+    .closeModalUserOfProfile {
+        padding: 5px;
+        font-size: 1rem;
+        width: 30px;
+        height: 30px;
+    }
+    .ProfilName{
+        
+        border-radius: 10px;
+        padding: 5px 10px;
+        font-size: 1rem;
+    }
+    .input-searchUser {
+        width: 95%;
+        min-width: 200px;
+        min-height: 50px;
+        height: 60px;
+        background-color: white;
+        border: 1px solid grey;
+        border-radius: 50px;
+        /* z-index: 1001;  */
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        overflow: auto;
+        
+    
+    }
+    .contentSeachUser{
+        position: relative;
+        top: 0px;
+        background-color: var(--font-color1);
+        width: 100%;
+        height: 60vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        border-radius: 0 0 20px 20px;
+    }
+    .input-search-contentUser {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    .suggestion-searchUser {
+        top: 110px;
+        width: 85%;
+    }
+    .ListUser h1 {
+        font-size: 1.2rem;
+    }
+
+    .contentuserinfo .Btn_userAdd{
+        padding: 5px 5px;
+        border-radius: 10px;
+    
+    }
+    
+   
+}

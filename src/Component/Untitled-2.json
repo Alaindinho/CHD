@@ -1,0 +1,31 @@
+{
+    "MenuType": "2",
+    "ItemSelection": {
+        "NEng": "546185",
+        "HolderName": "FM FOLLOWERS"
+    },
+    "Datas": {
+        "Texts": {
+            "Header": "FM FOLLOWERS",
+            "Body": "<small>Borient<br/>DateTime : 03/05/2019 11:25:36</small>"
+        },
+        "Images": {
+            "Image1": {
+                "ItemID": "4865529",
+                "ImageID": "3812",
+                "ImageType": "1",
+                "MediaType": "0",
+                "ItemLink": "",
+                "ThumbSize": "2",
+                "ItemText": ""
+            }
+        },
+        "Clicks": {
+            "ItemID": "546185",
+            "SystemClickID": "5",
+            "Description": "",
+            "ItemIDSub": "",
+            "ClickBlock": "ImageBlock,HeaderBlock,BodyBlock"
+        }
+    }
+}

@@ -1,0 +1,282 @@
+/* src/styles/WithdrawPage.css */
+
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+    --filter-color: #e3f2fd;
+}
+* {
+    box-sizing: border-box;
+}
+
+.withdraw-page {
+    font-family: Inter, system-ui, Arial;
+    margin: 0;
+    color: #1f2937;
+    background: var(--filter-color);
+    padding: 28px;
+    padding-top: 250px;
+    text-transform: none;
+    min-height: 100vh;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Card */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(24, 39, 75, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.muted {
+    text-transform: none;
+}
+
+
+/* Left/Right */
+.left {
+    min-height: 320px;
+}
+
+.right {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Form */
+.withdraw-form .widraw-title {
+    margin: 0 0 6px 0;
+    font-size: 20px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    text-transform: none;
+}
+
+
+.withdraw-form .lead {
+    color: #52606d;
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    text-transform: none;
+    font-family: Arial, sans-serif;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+.form-group option {
+    /* background-color: #4f46e5; */
+    display: flex;
+    flex-direction: row;
+    text-transform: none;
+    font-family: Arial, sans-serif;
+}
+
+.form-group label {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #334155;
+    text-transform: none;
+    font-family: Arial, sans-serif;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e6eef6;
+    background: #fbfdff;
+    outline: none;
+    font-size: 14px;
+    text-transform: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #7c9cff;
+    box-shadow: 0 8px 18px rgba(124, 156, 255, 0.08);
+}
+
+.small {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 6px;
+    text-transform: none;
+}
+
+.alertMessages {
+    font-size: 12px;
+    color: red;
+    margin-top: 6px;
+    text-transform: none;
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.btn {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    font-weight: 600;
+    /* font-size: 14px; */
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #4f46e5, #7c9cff);
+    color: #fff;
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    color: #334155;
+}
+.btn-ghost1 {
+    background: transparent;
+    border: 1px solid rgb(253, 253, 253);
+    color: #fff;
+}
+
+
+/* Balance card */
+.mini {
+    font-size: 13px;
+    color: #6b7280;
+    text-transform: none;
+}
+.preview div strong{
+    
+    text-transform: none;
+}
+
+.balance-amount {
+    font-weight: 700;
+    font-size: 20px;
+    margin-top: 6px;
+}
+
+/* Modal */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal {
+    width: 95%;
+    max-width: 520px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+}
+.modalPinFailure {
+    width: 95%;
+    max-width: 520px;
+    background: red;
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+
+.content-payment-Method {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.content-payment-Method h2 {
+    margin-bottom: 20px;
+    text-transform: none;
+    /* font-size: 1.2rem; */
+}
+
+
+.content-payment-Method img {
+    width: 80px;
+    height: 40px;
+    padding: 5px;
+}
+
+
+@media (max-width: 1400px) {
+    .content-payment-Method h2 {
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+    .content-payment-Method img {
+        width: 50px;
+        height: 30px;
+    }
+}
+
+/* Responsive */
+@media (max-width:980px) {
+    .withdraw-page {
+        padding: 5px;
+        padding-top: 200px;
+        
+    }
+
+    .page {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .right {
+        order: 2;
+    }
+
+    .left {
+        order: 1;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .confirmer {
+        font-size: 12px;
+    }
+}

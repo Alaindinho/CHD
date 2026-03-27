@@ -1,0 +1,252 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --font-color2: #c2c1c1ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+/* ✅ Fond semi-transparent couvrant toute la page */
+.modal-overlayCategorieForm {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+/* ✅ Contenu de la popup */
+.modal-contentCategorieForm {
+    position: relative;
+    background: white;
+    padding: 10px 10px 40px 10px;
+    border-radius: 10px;
+    max-width:700px;
+    width: 500px;
+    /* height: 70vh; */
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.closeModalcategorieAdd {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    background-color: var(--primar-color);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    border: none;
+    z-index: 1001; /* Assurez-vous qu'il reste au-dessus */
+}
+
+/* ✅ Mais réactive les clics à l’intérieur de la modal */
+.modal-contentCategorieForm {
+    pointer-events: auto;
+}
+
+
+/* -------------Formulaire */
+.modal-contentCategorieForm .form-Content {
+    width: 100%;
+    margin-top: 20px;
+    max-height: 70vh;
+    overflow: auto;
+    padding: 0px 0px 50px 20px;
+    /* background-color: #2c353d; */
+}
+
+.modal-contentProductAdd .form-Content::-webkit-scrollbar {
+    width: 5px;
+}
+.modal-contentCategorieForm form{
+    width: 100%;
+}
+.modal-contentCategorieForm form .formInput{
+    margin: 10px 0;
+}
+
+.modal-contentCategorieForm .formInput fieldset {
+    background-color: var(--font-color2);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    
+}
+.modal-contentCategorieForm .formInput #textarea {
+    background-color: var(--font-color2);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    
+}
+
+.modal-contentCategorieForm .formInput fieldset legend label{
+    /* margin-left: 20px; */
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+
+.modal-contentCategorieForm .formInput fieldset input ::placeholder{
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+.modal-contentCategorieForm .formInput fieldset input {
+    width: 100%;
+    height: 50px;
+    background-color: transparent;
+    border: none;
+    padding: 0 20px;
+    text-transform: none;
+}
+.modal-contentCategorieForm .formInput #textarea textarea {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border: none;
+    padding: 0 20px;
+    text-transform: none;
+}
+
+
+.Btn_CategorieAdd{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 10px 0;
+}
+.Btn_CategorieAdd button{
+   
+    width: 100%;
+    padding: 15px 0;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
+    background-color: var(--header-color);
+    color: white;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.Btn_CategorieAdd button span{
+    margin: 0 10px;
+    
+}
+.Btn_CategorieAdd button:hover {
+    background-color: var(--button-color) ;
+    cursor: pointer;
+}
+
+
+
+.CategorieAdd-Content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 20px 0;
+}
+
+
+
+.Btn_add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    width: 100%;
+    min-width: 140px;
+    /* Empêche le bouton de rétrécir */
+    height: 40px;
+    font-size: 14px;
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    position: relative;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.Btn_add:disabled {
+    opacity: 0.7;
+}
+
+.Btn_add .btn-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.Btn_add .btn-text span{
+    white-space: nowrap;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+/* Réserve toujours la place du loader même s’il est vide */
+.Btn_add .btn-loader {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 1000px) {
+    .closeModalcategorieAdd {
+        padding: 5px;
+        font-size: 1rem;
+        width: 30px;
+        height: 30px;
+    }
+
+    .modal-contentCategorieForm {
+        width: 700px;
+        padding: 10px 5px 40px 10px;
+    }
+
+    .modal-contentCategorieForm .form-Content {
+        padding: 0px 0px 50px 0px;
+        /* background-color: #2c353d; */
+    }
+}

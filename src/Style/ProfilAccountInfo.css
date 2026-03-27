@@ -1,0 +1,177 @@
+:root {
+    --font-color: #9c9c9c;
+    --footer-color: #e7e7e7;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+.ProfilAccountInfo {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Assure que la page occupe toute la hauteur de la fenêtre */
+}
+
+.ProfilAccount-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    top: 120px;
+    /* background-color: #eafaf8; */
+    color: var(--heading-color);
+    padding-bottom: 200px;
+    /* font-family: "Segoe UI", sans-serif; */
+}
+
+.profile-container {
+    max-width: 800px;
+    margin: auto;
+    padding: 10px;
+    font-family: Arial, sans-serif;
+}
+
+.profile-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+.profile-header h2{
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+.CopyCheck{
+    color: green;
+}
+
+
+.copy {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Le petit texte */
+.tooltip {
+  position: absolute;
+  bottom: 120%; /* au-dessus de l’icône */
+  background: black;
+  color: white;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.MatContent{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.MatContent p{
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+.profile-header .profileUser-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ddd;
+}
+
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ccc;
+}
+
+.menu-wrapper {
+    width: 100%;
+    /* overflow-x: auto; */
+    /* autorise le scroll horizontal */
+}
+
+.Profil-menu-Content {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+    background-color: var(--header-color);
+    width: 100%;
+    overflow-x: auto;
+    /* force le contenu à dépasser */
+}
+
+.Profil-menu-Content::-webkit-scrollbar {
+    display: none;
+    /* cache visuellement */
+}
+
+
+.Profil-menu-Content .profilmenu {
+    flex: 0 0 auto;
+    /* empêche de se réduire */
+    min-width: 100px;
+    color: white;
+    font-size: 1.2rem;
+    padding: 5px 10px;
+    white-space: nowrap;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+}
+
+.Profil-menu-Content .profilmenu:hover {
+    cursor: pointer;
+    border-bottom: 3px solid white;
+}
+
+.Profil-menu-Content .menuFocus {
+    border-bottom: 3px solid white;
+}
+
+
+
+
+.ProfilAccount-footer {
+    margin-top: auto;
+    /* Force le footer à se positionner en bas */
+}
+
+
+
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .Profil-menu-Content .profilmenu:hover {
+        cursor: pointer;
+        
+    }
+
+    .stat-card {
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.4);
+    }
+
+    .profile-container {
+        max-width: 390px;
+        /* width: 100%; */
+        margin: auto;
+        padding: 10px;
+        font-family: Arial, sans-serif;
+    }
+}

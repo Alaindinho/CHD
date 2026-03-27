@@ -1,0 +1,164 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+/* ✅ Fond semi-transparent couvrant toute la page */
+.modal-overlayResetPIN {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+}
+
+/* ✅ Contenu de la popup */
+.modal-contentResetPIN {
+    position: relative;
+    background: white;
+    padding: 20px 20px 40px 20px;
+    border-radius: 10px;
+    width: 400px;
+    max-height: 40vh;
+    margin: 10px;
+
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.messageContent {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.messageContent span {
+    font-weight: bold;
+}
+
+.messageContent p {
+    text-transform: none;
+    margin-bottom: 10px;
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+
+.btn_ResetPINContent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+.btn_ResetPIN {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    min-width: 140px;
+    /* Empêche le bouton de rétrécir */
+    height: 40px;
+    font-size: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    position: relative;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.btn_ResetPIN:disabled {
+    opacity: 0.7;
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-text {
+    white-space: nowrap;
+}
+
+/* Réserve toujours la place du loader même s’il est vide */
+.btn-loader {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+
+#btn_ResetPIN {
+    background-color: var(--header-color);
+    color: white;
+}
+
+#btn_ResetPIN:hover {
+    background-color: #5bc3c9;
+    /* color: var(--header-color); */
+    cursor: pointer;
+}
+
+#btn_cancel {
+
+    background-color: red;
+    color: white;
+}
+
+#btn_cancel:hover {
+    cursor: pointer;
+    background-color: rgb(243, 86, 86);
+}
+
+.closeModalResetPIN {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    background-color: var(--primar-color);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    border: none;
+    z-index: 1001;
+    /* Assurez-vous qu'il reste au-dessus */
+}
+
+@media (max-width: 1000px) {
+    .closeModalResetPIN {
+        padding: 5px;
+        font-size: 1rem;
+        width: 30px;
+        height: 30px;
+    }
+
+}

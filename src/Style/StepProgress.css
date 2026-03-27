@@ -1,0 +1,182 @@
+:root {
+    --font-color: #9c9c9c;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+
+.StepProgress {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: 100px;
+}
+
+.StepProgress-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* height: 100px; */
+    background-color: white;
+    /* facultatif mais souvent utile */
+    z-index: 10;
+    /*pour qu’il passe au-dessus du reste */
+}
+
+
+.stepper-container {
+    position: relative;
+    padding: 100px 200px;
+    background-color: #eafaf8;
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--heading-color);
+}
+
+
+.stepper-container h1 {
+    text-align: center;
+    font-size: 2vw;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    position: relative;
+    /* margin-bottom: 2rem; */
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    text-align: center;
+}
+
+.circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.completed .circle {
+    background-color: #2aa97a;
+    color: white;
+    /* font-size: 1.4rem; */
+}
+
+.active .circle {
+    background-color: var(--button-color);
+    color: white;
+}
+
+.upcoming .circle {
+    border: 2px solid #ccc;
+    color: #ccc;
+    background: white;
+}
+
+.step-line {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    height: 4px;
+    width: calc(100% - 48px);
+    background-color: #2aa97a;
+    z-index: -1;
+}
+
+.step:last-child .step-line {
+    background-color: #ccc;
+}
+
+.step-title {
+    font-size: 0.95rem;
+    margin-top: 0.3rem;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-next {
+    background-color: var(--header-color);
+    color: white;
+}
+
+.btn-next:hover {
+    background-color: var(--font-color);
+}
+
+.visual-content {
+    flex: 1;
+    padding: 0;
+    /* z-index: 2; */
+}
+
+/* .visual-content {
+    flex: 1;
+    overflow-y: auto; 
+    background-color: #efbb20;
+} */
+
+
+@media (max-width: 1300px) {
+    .StepProgress {
+        padding-top: 80px;
+    }
+}
+
+@media (max-width: 900px) {
+    .stepper-container {
+        position: relative;
+        padding: 50px 10px;
+    }
+
+    .stepper {
+        gap: 1rem;
+    }
+
+    .stepper-container h1 {
+        font-size: 1rem;
+    }
+
+    .step-title {
+        font-size: 0.80rem;
+        margin-top: 0.3rem;
+    }
+}

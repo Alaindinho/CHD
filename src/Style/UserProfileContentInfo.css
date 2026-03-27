@@ -1,0 +1,117 @@
+.profileUser-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    width: 100%;
+    padding: 20px;
+}
+
+.profileUser-card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: auto;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.profileUser-photo-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.profileUser-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ddd;
+}
+
+.photo-upload-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #007bff;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+}
+
+.profileUser-info {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.info-item {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.info-item span,
+.info-item span strong {
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+    font-size: .8rem;
+}
+
+.profileUser-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+}
+
+.edit-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.password-btn {
+    background-color: #ffc107;
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+
+
+
+
+
+@media (max-width: 900px) {
+    .profileUser-card {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        width: 100%;
+        text-align: center;
+        font-family: Arial, sans-serif;
+    }
+}

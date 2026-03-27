@@ -1,0 +1,93 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+
+ /* ✅ ---------------------Button addaproduct----------------------- */
+.filterProduct{
+    margin: 20px 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+.filterProduct label{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.filterProduct select{
+   padding: 10px;
+   margin-left: 5px;
+}
+
+
+/* -----------------------Table------------------------------------------------------ */
+
+.transactionListContent {
+    position: relative;
+    overflow: auto;
+    /* background-color: blueviolet; */
+  }
+
+.transactionListContent table {
+    min-width:  100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    z-index: -100;
+
+  }
+  
+  .transactionListContent th, .transactionListContent td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .transactionListContent th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+  }
+  .transactionListContent tr:hover {
+    background-color: var(--font-color1);
+  }
+
+  .transactionListContent table .vide {
+    text-align: center;
+    font-weight: bold;
+    color: red;
+}
+.Direction{
+    padding: 5px;
+    border-radius: 5px;
+    color: white;
+}
+
+
+
+
+
+
+
+
+@media (max-width: 1000px) {
+
+    .transactionListContent table {
+        min-width:  1000px;
+    
+      }
+
+    .filterProduct select{
+       padding: 5px;
+       margin-left: 5px;
+    }
+}
+
+  

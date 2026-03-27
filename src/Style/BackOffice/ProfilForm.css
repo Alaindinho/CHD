@@ -1,0 +1,216 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+/* ✅ Fond semi-transparent couvrant toute la page */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    /* Fond noir transparent */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    /* Au-dessus de tout */
+}
+
+/* ✅ Contenu de la popup */
+.modal-content {
+    position: relative;
+    background: white;
+    padding: 20px 20px 0px 0px;
+    border-radius: 10px;
+    width: 500px;
+    margin: 2px 10px;
+}
+
+
+
+.closeModal {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    background-color: var(--primar-color);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    border: none;
+    z-index: 1001; /* Assurez-vous qu'il reste au-dessus */
+}
+
+
+.form-content{
+    width: 100%;
+    margin-top: 20px;
+    max-height: 80vh;
+    overflow: auto;
+    padding: 0px 0px 50px 20px;
+    /* background-color: #2c353d; */
+}
+
+
+.form-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.modal-content fieldset {
+    background-color: var(--font-color1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modal-content fieldset legend {
+    margin-left: 20px;
+}
+.modal-content fieldset legend label{
+    /* margin-left: 20px; */
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+.modal-content fieldset input {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+
+.modal-content fieldset input {
+    width: 100%;
+    height: 50px;
+    background-color: transparent;
+    border: none;
+    padding: 0 20px;
+    text-transform: none;
+}
+.chekboxGroup{
+    margin-left: 30px;
+}
+
+.Permissioncheckbox {
+    margin: 20px 0;
+}
+.Permissioncheckbox label{
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+}
+.Permissioncheckbox label:hover, .Permissioncheckbox input:hover {
+    cursor: pointer;
+}
+
+.Permissioncheckbox input {
+    margin-right: 20px;
+}
+
+
+
+
+
+
+
+.Btn_AddProfil {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    width: 100%;
+    min-width: 140px;
+    /* Empêche le bouton de rétrécir */
+    height: 40px;
+    font-size: 14px;
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    position: relative;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.Btn_AddProfil:disabled {
+    opacity: 0.7;
+}
+
+.Btn_AddProfil .btn-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.Btn_AddProfil .btn-text {
+    white-space: nowrap;
+}
+
+/* Réserve toujours la place du loader même s’il est vide */
+.Btn_AddProfil .btn-loader {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+
+
+
+
+
+.btn_Ajouter {
+    width: 100%;
+    padding: 15px 0;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
+    background-color: var(--header-color);
+    color: white;
+    margin-top: 20px;
+}
+
+.btn_Ajouter:hover {
+    background-color: var(--button-color);
+    cursor: pointer;
+}
+/* ✅ augmenter la taille d'un checkbox */
+input[type="checkbox"] {
+    transform: scale(1.5); /* Ajuste la taille selon ton besoin */
+  }
+  
+
+/* ✅ Empêche de cliquer en arrière-plan */
+/* Désactive les interactions */
+/* .backOffice1 {
+    
+    pointer-events: auto;
+    
+} */
+
+/* ✅ Mais réactive les clics à l’intérieur de la modal */
+.modal-content {
+    pointer-events: auto;
+}
+
+/* ✅ Désactive complètement le scroll */
+.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+}

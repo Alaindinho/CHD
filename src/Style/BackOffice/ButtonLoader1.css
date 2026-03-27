@@ -1,0 +1,50 @@
+/* HTML: <div class="loader"></div> */
+.ButtonLoader1 {
+    width: 20px;
+    aspect-ratio: 1;
+    display: grid;
+    border-radius: 50%;
+    background:
+        linear-gradient(0deg, rgba(53, 247, 253, 0.5) 30%, #0000 0 70%, rgb(74 190 181/100%) 0) 50%/8% 100%,
+        linear-gradient(90deg, rgba(24, 245, 245, 0.767) 30%, #0000 0 70%, rgb(74 190 181/75%) 0) 50%/100% 8%;
+    background-repeat: no-repeat;
+    animation: l23 1s infinite steps(12);
+
+}
+
+.ButtonLoader1::before,
+.ButtonLoader1::after {
+    content: "";
+    grid-area: 1/1;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.915;
+    transform: rotate(30deg);
+}
+
+.ButtonLoader1::after {
+    opacity: 0.83;
+    transform: rotate(60deg);
+}
+
+@keyframes l23 {
+    100% {
+        transform: rotate(1turn)
+    }
+}
+
+@media (max-width: 550px) {
+
+    .ButtonLoader1 {
+        width: 25px;
+        aspect-ratio: 1;
+        display: grid;
+        border-radius: 50%;
+        background:
+            linear-gradient(0deg, rgba(53, 247, 253, 0.5) 30%, #0000 0 70%, rgb(74 190 181/100%) 0) 50%/8% 100%,
+            linear-gradient(90deg, rgba(24, 245, 245, 0.767) 30%, #0000 0 70%, rgb(74 190 181/75%) 0) 50%/100% 8%;
+        background-repeat: no-repeat;
+        animation: l23 1s infinite steps(12);
+
+    }
+}

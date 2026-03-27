@@ -1,0 +1,35 @@
+:root {
+    --font-color: #9c9c9c;
+    --footer-color: #e7e7e7;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+.ProfilUserInfo {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Assure que la page occupe toute la hauteur de la fenêtre */
+}
+
+.ProfilUser-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    top: 120px;
+    /* background-color: #eafaf8; */
+    color: var(--heading-color);
+    padding-bottom: 200px;
+    /* font-family: "Segoe UI", sans-serif; */
+}
+
+.ProfilUser-footer {
+    margin-top: auto;
+    /* Force le footer à se positionner en bas */
+}
+

@@ -1,0 +1,99 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+/* ✅ Fond semi-transparent couvrant toute la page */
+.modal-overlaydelete {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* ✅ Contenu de la popup */
+.modal-contentdelete {
+    position: relative;
+    background: white;
+    padding: 20px 20px 40px 20px;
+    border-radius: 10px;
+    width: 400px;
+    max-height: 40vh;
+    /* text-align: center; */
+
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.messageContent{
+    margin: 20px 0;
+}
+.btn_delete{
+   padding: 15px 40px;
+   margin: 0 5px;
+   border-radius: 20px;
+   border: none;
+   box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+#btn_delete{
+   background-color: red;
+   color: white;
+}
+#btn_delete:hover{
+   cursor: pointer;
+   background-color: rgb(243, 86, 86);
+}
+#btn_cancel{
+   background-color: var(--header-color);
+   color: white;
+}
+#btn_cancel:hover{
+   background-color: var(--font-color);
+   color: var(--header-color);
+   cursor: pointer;
+}
+.closeModaldelete {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    background-color: var(--primar-color);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    border: none;
+    z-index: 1001; /* Assurez-vous qu'il reste au-dessus */
+}
+
+/* ✅ Mais réactive les clics à l’intérieur de la modal */
+.modal-contentdelete {
+    pointer-events: auto;
+}
+
+/* ✅ Désactive complètement le scroll */
+.no-scroll {
+    overflow: hidden !important;
+    height: 100vh !important;
+}

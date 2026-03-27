@@ -1,0 +1,338 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --font-color2: #c2c1c1ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+
+/* ✅ Fond semi-transparent couvrant toute la page */
+.modal-overlayPaymentInfosForm {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* ✅ Contenu de la popup */
+.modal-contentPaymentInfosForm {
+    position: relative;
+    background: white;
+    padding: 20px 20px 40px 20px;
+    border-radius: 10px;
+    width: 500px;
+    max-height: 95vh;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: auto;
+    /* ✅ Mais réactive les clics à l’intérieur de la modal */
+}
+
+.closeModalPaymentInfos {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    background-color: var(--primar-color);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+    border: none;
+    z-index: 1001;
+    /* Assurez-vous qu'il reste au-dessus */
+}
+
+
+
+
+
+/* -------------Formulaire */
+.modal-contentPaymentInfosForm .form-Content {
+    width: 100%;
+    margin-top: 20px;
+    max-height: 70vh;
+    overflow: auto;
+    padding: 0px 0px 50px 20px;
+    /* background-color: #2c353d; */
+}
+
+.modal-contentPaymentInfos .form-Content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.modal-contentPaymentInfosForm form {
+    width: 100%;
+}
+
+.modal-contentPaymentInfosForm form .formInput {
+    margin: 10px 0;
+}
+
+.modal-contentPaymentInfosForm .formInput fieldset {
+    background-color: var(--font-color2);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+
+}
+
+.modal-contentPaymentInfosForm .formInput #textarea {
+    background-color: var(--font-color2);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+
+}
+
+.modal-contentPaymentInfosForm .formInput fieldset legend {
+    margin-left: 20px;
+}
+
+.modal-contentPaymentInfosForm .formInput fieldset legend label {
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+
+.modal-contentPaymentInfosForm .formInput fieldset input::placeholder {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: .8rem;
+}
+
+.modal-contentPaymentInfosForm .formInput fieldset input {
+    width: 100%;
+    height: 50px;
+    background-color: transparent;
+    border: none;
+    padding: 0 20px;
+    text-transform: none;
+}
+
+.modal-contentPaymentInfosForm .formInput #textarea textarea {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border: none;
+    padding: 0 20px;
+    text-transform: none;
+}
+
+.formInput fieldset .Position .radio-Position {
+
+    height: 30px;
+    background-color: transparent;
+    padding: 10px;
+}
+
+.formInput fieldset .radio-align {
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.Btn_PaymentInfos_content{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 20px 0;
+    gap: 20px;
+}
+
+.Btn_PaymentInfos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    /* width: 100%; */
+    min-width: 140px;
+    /* Empêche le bouton de rétrécir */
+    height: 40px;
+    font-size: 14px;
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    position: relative;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.Btn_PaymentInfos:disabled {
+    opacity: 0.7;
+}
+
+.Btn_PaymentInfos .btn-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.Btn_PaymentInfos .btn-text span{
+    white-space: nowrap;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+/* Réserve toujours la place du loader même s’il est vide */
+.Btn_PaymentInfos .btn-loader {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+/* 
+
+.Btn_PaymentInfos_content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 20px;
+}
+
+.Btn_PaymentInfos_content button:disabled {
+    background-color: var(--header-color2);
+    cursor: not-allowed !important;
+    opacity: 0.6;
+
+}
+
+.Btn_PaymentInfos_content button {
+
+    padding: 15px 30px;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
+    background-color: var(--header-color);
+    color: white;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+} */
+
+
+.productInfos {
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+    justify-content: center;
+    width: 100%;
+    background-color: var(--primar-color);
+    border-radius: 10px;
+    padding: 10px;
+    overflow: auto;
+    height: 150px;
+}
+
+.productInfos .productInfosName {
+    color: red;
+    font-size: 2rem;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.productInfos .productInfosPrice {
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.productInfos .productInfosName {
+    display: -webkit-box;
+    /* Utiliser un conteneur flexible */
+    -webkit-box-orient: vertical;
+    /* Orientation verticale */
+    overflow: hidden;
+    /* Cacher le texte débordant */
+    -webkit-line-clamp: 1;
+    /* Limiter à 2 lignes */
+    line-clamp: 1;
+    /* Limiter à 2 lignes (pour les navigateurs qui le supportent) */
+    text-overflow: ellipsis;
+    /* Ajouter des points de suspension (...) pour indiquer qu'il y a plus de texte */
+
+}
+
+
+
+
+
+
+
+
+@media (max-width: 1000px) {
+    .closeModalPaymentInfos {
+        padding: 5px;
+        font-size: 1rem;
+        width: 30px;
+        height: 30px;
+    }
+
+
+
+    .modal-contentPaymentInfosForm {
+        padding: 10px 5px 40px 10px;
+    }
+
+    .modal-contentPaymentInfosForm .form-Content {
+        padding: 0px 0px 50px 0px;
+        /* background-color: #2c353d; */
+    }
+
+    .productInfos .productInfosName {
+        color: red;
+        font-size: 1.5rem;
+    }
+
+    .productInfos {
+
+        height: 100px;
+    }
+}

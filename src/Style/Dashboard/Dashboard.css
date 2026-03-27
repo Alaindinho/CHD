@@ -1,0 +1,383 @@
+:root {
+  --font-color: #9c9c9c;
+  --font-cart: #a09d9d34;
+  --heading-color: #2c353d;
+  --header-color: #09757A;
+  --header-color2: #0aa0a8;
+  --primar-color: #1CF0D7;
+  --navbar-color: #2c353d;
+  --button-color: #efbb20;
+  --filter-color: #e3f2fd;
+}
+
+.dark {
+
+  background-color: #111;
+  color: #f1f1f1;
+}
+
+.dark .card,
+.dark .chart-card,
+.dark .table-card,
+.dark .list-card {
+  background-color: #222;
+}
+
+.list-card h3 {
+  font-family: Montserrat, Helvetica, sans-serif;
+  text-transform: none;
+}
+
+.dashboard {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.dashboard .header h1 {
+  font-size: 1.5rem;
+  text-transform: none;
+  font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.dashboard button {
+  display: none;
+}
+
+
+
+.dashboard-Body {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  /* Colonnes même hauteur */
+  flex-wrap: wrap;
+  /* Important pour que ça casse en mobile */
+}
+
+.dashboard-Body-left,
+.dashboard-Body-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 300px;
+  /* pour éviter des colonnes trop étroites */
+}
+
+/* card-Content : 2 cartes sur une ligne en desktop */
+.card-Content {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  /* pour mobile */
+}
+
+.card-ContentPhone {
+  display: none;
+}
+
+.card-ContentDesc {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+
+
+.card-left {
+  flex: 1;
+  min-width: 150px;
+  height: 150px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 0 20px 20px 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+}
+
+.card-icon {
+  /* background: #a16161; */
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-icon span {
+  background: var(--header-color);
+  color: white;
+  padding: 10px;
+  border-radius: 50%;
+
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-left h3 {
+  font-family: Arial, sans-serif;
+  font-family: Montserrat, Helvetica, sans-serif;
+  font-size: 1rem;
+  color: #777575;
+}
+
+.card-left .value {
+  font-size: 1.3rem;
+  font-family: Montserrat, Helvetica, sans-serif;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.card-left .value span {
+  font-size: 1.3rem;
+  font-family: Montserrat, Helvetica, sans-serif;
+  font-weight: bold;
+  /* margin: 10px 0; */
+}
+
+.card-left .increase {
+  color: #10b981;
+  font-size: 0.8rem;
+  font-family: Montserrat, Helvetica, sans-serif;
+}
+
+/* chart-card même style et hauteur */
+.chart-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 300px;
+
+}
+
+.chart-card h3 {
+  font-family: Montserrat, Helvetica, sans-serif;
+  text-transform: none;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.table-card,
+.list-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.table-card h3 {
+  font-family: Montserrat, Helvetica, sans-serif;
+  text-transform: none;
+}
+
+.LastTransaction table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f3f4f6;
+}
+
+.LastTransaction th,
+td {
+  padding: 10px;
+  text-align: left;
+  white-space: nowrap;
+  font-family: Montserrat, Helvetica, sans-serif;
+  text-transform: none;
+  font-size: 0.8rem;
+}
+
+.LastTransaction tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.list-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.list-card li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  
+}
+
+.list-card li span {
+  font-size: 0.8rem;
+  font-family: Montserrat, Helvetica, sans-serif;
+}
+
+
+
+.list-card li .img-circle {
+  background-color: var(--filter-color);
+  /* padding: 15px 5px 1px 5px; */
+  border-radius: 50%;
+  /* overflow: hidden; */
+  /* margin-left: 10px; */
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.img-circle img {
+  width: 20px;
+}
+
+.list-card li:last-child {
+  border-bottom: none;
+}
+
+.LastTransactionPhone {
+  display: none;
+}
+
+.LastTransaction {
+  width: 100%;
+  overflow-x: auto;
+}
+
+
+/* ✅ Responsive Breakpoint */
+@media (max-width: 900px) {
+  .dashboard {
+    padding: 5px;
+
+  }
+
+  .img-circle img {
+    width: 30px;
+  }
+
+  .card-ContentDesc {
+    display: none;
+  }
+
+  .card-icon {
+    /* background: #a16161; */
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-icon span {
+    background: var(--header-color);
+    color: white;
+    padding: 5px;
+    border-radius: 50%;
+
+  }
+
+  .card-left h3 {
+    font-size: 12px;
+  }
+
+  .card-left .value {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+
+  .card-left .increase {
+    color: #10b981;
+    font-size: 10px;
+  }
+
+  .LastTransaction {
+    width: 100%;
+    overflow-x: auto;
+    display: none;
+  }
+
+  .LastTransactionPhone {
+    width: 100%;
+    overflow-x: auto;
+    display: initial;
+  }
+
+  .NewReferrals {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .chart-card {
+    width: 100%;
+    height: auto;
+  }
+
+  .dashboard-Body {
+    flex-direction: column;
+  }
+
+  .card-Content {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .card-ContentPhone {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+
+  .card-left {
+    min-width: 50px;
+    height: 150px;
+    padding: 10px;
+  }
+
+  .chart-card {
+    min-height: auto;
+    /* Retirer hauteur fixe sur mobile */
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-Body-left,
+  .dashboard-Body-right {
+    width: 100%;
+    /* pour éviter des colonnes trop étroites */
+  }
+
+  .dashboard .header h1 {
+    font-size: 20px;
+  }
+}

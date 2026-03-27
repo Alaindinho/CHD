@@ -1,0 +1,629 @@
+import 'swiper/css';
+import 'swiper/css/pagination';
+import '../Style/Test.css';
+import { Autoplay, Pagination } from 'swiper/modules';
+import "../Style/SwiperAccessories.css";
+import SwiperCore from 'swiper';
+import axios from 'axios';
+import { decryptData } from './Decryptdata';
+import { useEffect, useRef, useState } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { useNavigate } from 'react-router-dom';
+
+export default function SwiperAccessories({ setProductDetail, setHideHeader2 }) {
+    const [Accessories, setAccessories] = useState([]);
+    const [swiperInstance, setSwiperInstance] = useState(null);
+    SwiperCore.use([Autoplay]);
+    const refProductItem =useRef(null);
+    const navigate = useNavigate();
+
+
+
+    const handleSelectAllProduct = (swiperInstance) => {
+
+        axios.get('http://localhost:80/CecilehorizonDigitAPI/config/SelectAllProduct/', {
+            withCredentials: true
+        }).then(
+            function (Response) {
+
+                if (Response.data.Status === 0) {
+                    const encryptedDatas = Response.data.Token;
+
+                    const decrypted = decryptData(encryptedDatas);
+                    if (decrypted) {
+                        try {
+                            const token = JSON.parse(decrypted);
+                            setAccessories(token);
+                            if (swiperInstance) {
+                                swiperInstance.update();
+                            }
+                        } catch (e) {
+                            console.error("Erreur lors de l'analyse des données JSON déchiffrées:", e);
+                        }
+                    } else {
+                        console.error("Erreur lors du déchiffrement");
+                    }
+
+                } else if (Response.data.Status === 1) {
+                    console.log("No Data :", Response.data);
+                    setAccessories([]);
+                }
+            });
+
+
+    };
+
+
+    useEffect(() => {
+        handleSelectAllProduct(swiperInstance);
+    }, [swiperInstance]);
+
+
+
+    // arreter le défilement des slider quand le curseur est positionné sur un 
+    const handleMouseEnter = () => {
+        if (swiperInstance) {
+            swiperInstance.autoplay.stop();
+        }
+    };
+
+    const handleMouseLeave = () => {
+        if (swiperInstance) {
+            swiperInstance.autoplay.start();
+        }
+    };
+
+    const handleProductClick = (event, Product) => {
+        setHideHeader2(true);
+        if (refProductItem && !event.target.closest(".Add-to-cart")) {
+            if (typeof (setProductDetail) === 'function') {
+                setProductDetail(Product);
+            }
+            navigate("/ProductSheet");
+        }
+    }
+
+    return (
+        <div className="SwiperAccessories" >
+
+            <Swiper
+                slidesPerView={1}
+                loop={true}
+                pagination={{
+                    clickable: true,
+                }}
+                autoplay={{
+                    delay: 3000,
+                    disableOnInteraction: false,
+                }}
+                modules={[Pagination, Autoplay]}
+                className="mySwiperAccessories"
+            >
+                {Accessories && Accessories.map((product, key) =>
+                    <SwiperSlide onMouseEnter={handleMouseEnter} key={key} onMouseLeave={handleMouseLeave}>
+                        <div className='SwiperAccessoriesImages' onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+                            {product.ProductImages &&
+                                JSON.parse(product.ProductImages).slice(0, 1).map((image, index) =>
+                                    <img src={`http://localhost:80/CecilehorizonDigitAPI/config/${image.replace('./', '')}`} key={index} onClick={(event) => handleProductClick(event, product)} alt="Accessories Images" />
+
+                                )
+
+                            }
+                        </div>
+                    </SwiperSlide>
+                )
+                }
+            </Swiper>
+        </div>
+    )
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* SwiperAccessories.css */
+
+/* Conteneur pour le swiper */
+.SwiperAccessories {
+    width: 100%;              /* Largeur complète du parent */
+    height: 100%;             /* Hauteur complète du parent */
+    overflow: hidden;         /* S'assurer qu'aucun contenu déborde */
+    position: relative;
+}
+
+/* Style des images dans le swiper */
+.SwiperAccessoriesImages {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.SwiperAccessoriesImages img {
+    width: 100%;             /* Remplir la largeur du conteneur */
+    height: 100%;            /* Remplir la hauteur du conteneur */
+    object-fit: cover;       /* Assurer que l'image couvre l'espace sans déformation */
+}
+.mySwiperAccessories {
+    margin: 0;                /* Retirer toute marge éventuelle */
+    padding: 0;               /* Retirer toute marge interne éventuelle */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import axios from "axios";
+import "../Style/Accessories.css";
+import { decryptData } from "./Decryptdata";
+import { useEffect, useRef, useState } from "react";
+import SwiperAccessories from "./SwiperAccessories";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import ButtonLoader1 from "./BackOffice/ButtonLoader1";
+import { useNavigate } from "react-router-dom";
+import { UseSelectAllProduct } from "./UseSelectAllProduct";
+
+export default function Accessories({ setProductDetail, setHideHeader2, setQuerySearch, setProductItems }) {
+    const [DataAccessoriesProduct, setDataAccessoriesProduct] = useState([]);
+    const [DataVisible, setDataVisible] = useState(8);
+    const [loading, setloading] = useState(false);
+    const refProductItem = useRef(null);
+    const navigate = useNavigate();
+    const selectAllProduct = UseSelectAllProduct();
+
+    const getAccessoriesProduct = () => {
+
+        axios.get('http://localhost:80/CecilehorizonDigitAPI/config/SelectAllProduct/', {
+            withCredentials: true
+        }).then(
+            function (Response) {
+
+                if (Response.data.Status === 0) {
+                    const encryptedDatas = Response.data.Token;
+
+                    const decrypted = decryptData(encryptedDatas);
+                    if (decrypted) {
+                        try {
+                            const token = JSON.parse(decrypted);
+                            setDataAccessoriesProduct(token);
+
+                        } catch (e) {
+                            console.error("Erreur lors de l'analyse des données JSON déchiffrées:", e);
+                        }
+                    } else {
+                        console.error("Erreur lors du déchiffrement");
+                    }
+
+                } else if (Response.data.Status === 1) {
+                    console.log("No Data :", Response.data);
+                    setDataAccessoriesProduct([]);
+                }
+            });
+
+
+    };
+
+
+    useEffect(() => {
+        getAccessoriesProduct();
+    }, []);
+
+    const handleProductClick = (event, Product) => {
+        setHideHeader2(true);
+        if (refProductItem && !event.target.closest(".Add-to-cart")) {
+            if (typeof (setProductDetail) === 'function') {
+                setProductDetail(Product);
+            }
+            navigate("/ProductSheet");
+        }
+    }
+
+    const handleSeeMore = () => {
+        selectAllProduct(setQuerySearch, setProductItems, setloading);
+    };
+
+    return (
+        <div className="Accessories-content">
+
+            <div className="AccessoriesProduct-title">
+                <h1>Des produits haut de gamme pour ceux qui exigent l’excellence </h1>
+                <h2>Accessoires de marque, qualité garantie</h2>
+                {/* <div className="hr"></div> */}
+            </div>
+            <div className="Accessories">
+                <div className="Swiper_Accessories">
+                    <SwiperAccessories
+                        setProductDetail={setProductDetail}
+                        setHideHeader2={setHideHeader2}
+                    />
+                </div>
+                <div className="Accessories_product_content">
+                    <div className="Accessories_product">
+                        {
+                            DataAccessoriesProduct.slice(0, DataVisible).map((AccessoriesProduct, key) =>
+
+                                <div className="inner-Accessories_product" key={key} ref={refProductItem}>
+                                    <div className="Accessories_product-image">
+
+                                        {AccessoriesProduct.ProductImages &&
+                                            JSON.parse(AccessoriesProduct.ProductImages).slice(0, 1).map((image, index) =>
+                                                <img src={`http://localhost:80/CecilehorizonDigitAPI/config/${image.replace('./', '')}`} key={index} onClick={(event) => handleProductClick(event, AccessoriesProduct)} alt="photo" />
+
+                                            )
+
+                                        }
+                                    </div>
+                                    <div className='AccessoriesProduct-description'>
+                                        <div className='description'>
+                                            {AccessoriesProduct.Description}
+                                        </div>
+
+                                        <div className='Accessories-content-prix'>
+                                            {AccessoriesProduct.Price} $
+                                        </div>
+                                    </div>
+                                </div>)
+                        }
+
+                    </div>
+                    <div className='btn-more'>
+                        <button onClick={handleSeeMore}>{!loading ? <span> Voir plus <FontAwesomeIcon icon={faArrowRight} className="header-icon"></FontAwesomeIcon> </span> : <span className="btnloading"><ButtonLoader1 /></span>}</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    )
+}
+
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&display=swap');
+
+:root {
+    --font-color: #9c9c9c;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+.Accessories-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.AccessoriesProduct-title {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.AccessoriesProduct-title h1 {
+    color: var(--navbar-color);
+    font-size: 2.5rem;
+    /* font-weight: 300;  */
+    font-family: "Charmonman", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.AccessoriesProduct-title h2 {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--header-color);
+}
+
+
+.charmonman-regular {
+    font-family: "Charmonman", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.charmonman-bold {
+    font-family: "Charmonman", serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+
+.AccessoriesProduct-title .hr {
+    width: 80%;
+    background-color: var(--primar-color);
+    height: 3px;
+    margin: 0 auto;
+    margin-top: 1rem;
+}
+
+
+.Accessories {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+.Accessories_product_content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* centre le contenu */
+    background-color: var(--primar-color);
+    min-height: 20rem;
+    /* hauteur minimale au lieu de fixe */
+    padding: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    /* évite les débordements horizontaux */
+}
+
+.Accessories_product {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.inner-Accessories_product {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.Accessories_product-image {
+    width: 8rem;   /* largeur fixe */
+    height: 8rem;  /* hauteur fixe identique → carré */
+    flex-shrink: 0; /* empêche le conteneur de réduire */
+}
+
+.Accessories_product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* garde les proportions et remplit le carré */
+    border: 2px solid var(--header-color);
+    border-radius: 6px; /* optionnel pour arrondir les coins */
+    display: block;
+}
+
+
+.AccessoriesProduct-description {
+    width: 100%;
+    margin-top: 0.5rem;
+    text-align: center;
+    word-wrap: break-word;
+}
+
+.AccessoriesProduct-description .description {
+    font-size: 0.85rem;
+    line-height: 1.2rem;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 
+.Accessories_product_content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background-color: var(--primar-color);
+    height: 20rem;
+    padding: 2rem;
+}
+    
+.Accessories_product {
+    position: relative;
+    display: grid;
+    align-items: self-start;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    height: 100%;
+}
+     
+.Accessories .inner-Accessories_product {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    height: 100%;
+    width: 100%;
+
+}
+    
+
+.Accessories_product-image {
+    width: 5rem;
+    height: 5rem;
+}
+
+.Accessories_product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid var(--header-color);
+}
+
+.Accessories_product-image img:hover {
+    scale: 1.05;
+    cursor: pointer;
+}
+    
+.Accessories .AccessoriesProduct-description {
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.AccessoriesProduct-description .description {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    text-overflow: ellipsis;
+
+}
+    */
+
+.Accessories-content-prix {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+.btn-more button {
+    color: var(--navbar-color);
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+.btn-more button:hover {
+    cursor: pointer;
+    scale: 1.1;
+    background-color: var(--button-color);
+    color: white;
+}
+
+
+
+
+
+
+
+
+
+.Swiper_Accessories {
+    position: relative;
+    background-color: aqua;
+    height: 20rem;
+    width: 20rem;
+}
+
+
+
+
+
+@media (max-width: 900px) {
+    .Accessories_product {
+        position: relative;
+        display: grid;
+        align-items: self-start;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        height: 100%;
+    }
+
+    .AccessoriesProduct-title h1 {
+        color: var(--navbar-color);
+        font-size: 1rem;
+        /* font-weight: 300;  */
+        font-family: "Charmonman", serif;
+        font-weight: 400;
+        font-style: normal;
+        margin: 0 5px;
+    }
+
+    .AccessoriesProduct-title h2 {
+        color: var(--navbar-color);
+        font-size: 1rem;
+        font-weight: 300;
+        color: var(--header-color);
+        margin: 0 5px;
+    }
+}

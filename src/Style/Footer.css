@@ -1,0 +1,455 @@
+:root {
+    --font-color: #9c9c9c;
+    --footer-color: #e7e7e7;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+.Footer {
+    background-color: var(--footer-color);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: 100%;
+    margin-bottom: 0;
+    /* margin-top: 200px; */
+
+}
+
+.contact {
+    background-color: var(--header-color);
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px 80px;
+}
+
+
+.contact .content-button button {
+  padding: 5px 10px;
+  border-radius: 5px;
+  width: auto;
+  background-color: var(--button-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  text-transform: none;
+}
+
+.contact .content-button button span {
+  font-family: Montserrat, Helvetica, sans-serif;
+  font-size: 1rem;
+  text-transform: none;
+}
+
+.contact .content-button button:hover {
+  opacity: 0.7;
+  scale: 1.03;
+  transition: background-color 0.3s ease, opacity 0.3s ease, scale 0.3s ease;
+}
+
+
+
+.contact-inter {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    align-items: center;
+    height: 100%;
+}
+
+ .customer-service-title span{
+    font-family: Montserrat, Helvetica, sans-serif;
+ }
+ .customer-service-title {
+    border-right: 2px solid var(--font-color);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 20px;
+    font-size: 1.5rem;
+    color: white;
+}
+
+ .content-assistance {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.customer-service-main {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-left: 20px;
+}
+
+.customer-service-main .logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primar-color);
+    color: white;
+    padding: 10px;
+    border-radius: 50%;
+    font-size: 1rem;
+    margin-right: 10px;
+}
+
+.customer-service-main .customer-service h1 {
+    font-size: 1.3rem;
+    color: var(--font-color);
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.customer-service-main .customer-service span {
+    color: var(--button-color);
+    font-size: 1rem;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+/* ----------------------------footer-body---------------- */
+.footer-body {
+    display: flex;
+    flex-direction: row;
+    align-items: self-start;
+    justify-content: center;
+    padding: 50px 200px;
+    width: 100%;
+    height: 100%;
+}
+
+.footer-group {
+    margin: 0 15px;
+    width: 100%;
+}
+
+.footer-group .CHD-logo {
+    width: 100px;
+}
+
+.footer-group .followicon {
+    width: 20px;
+    background-color: #1CF0D7;
+    padding: 5px 3px;
+    border-radius: 50%;
+}
+
+.footer-group li {
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.footer-group li:hover {
+    margin-left: 5px;
+}
+
+.footer-group .followicon-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.footer-group h1 {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.footer-group ul {
+    font-size: 1rem;
+    color: var(--font-color);
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+
+
+
+
+.make-money-step button {
+  padding: 10px 10px;
+  border-radius: 5px;
+  width: auto;
+  background-color: var(--button-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  text-transform: none;
+}
+
+.make-money-step button span {
+  font-family: Montserrat, Helvetica, sans-serif;
+  font-size: 1rem;
+  text-transform: none;
+}
+
+.make-money-step button:hover {
+  opacity: 0.7;
+  scale: 1.03;
+  transition: background-color 0.3s ease, opacity 0.3s ease, scale 0.3s ease;
+}
+
+.content-payment {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.content-payment h2 {
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+.paymentIMG{
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.content-payment img {
+    width: 60px;
+    height: 30px;
+    /* padding: 5px; */
+}
+
+.footer-footer {
+    padding: 20px 0;
+    border-top: 2px solid var(--heading-color);
+    font-family: Montserrat, Helvetica, sans-serif;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+}
+
+
+
+
+
+
+
+@media (max-width: 1400px) {
+    .contact {
+        background-color: var(--header-color);
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        width: 100%;
+        padding: 20px 40px;
+    }
+
+    .contact .content-button button {
+        padding: 10px 40px;
+        border-radius: 10px;
+        border: none;
+        font-size: 0.7rem;
+        background-color: var(--button-color);
+        color: white;
+    }
+
+    .customer-service-main .customer-service h1 {
+        font-size: 1.2rem;
+        color: var(--font-color);
+    }
+
+    .customer-service-main .customer-service span {
+        font-size: 0.8rem;
+    }
+
+    .customer-service-main {
+        margin-left: 10px;
+    }
+
+    .contact-inter .customer-service-title {
+        border-right: 2px solid var(--font-color);
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        padding-right: 20px;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    /* ----------------------------footer-body---------------- */
+    .footer-body {
+        display: flex;
+        flex-direction: row;
+        align-items: self-start;
+        justify-content: center;
+        padding: 50px 80px;
+        width: 100%;
+        height: 100%;
+    }
+
+
+    .footer-group .CHD-logo {
+        width: 100px;
+    }
+
+    .footer-group .followicon {
+        width: 20px;
+        background-color: #1CF0D7;
+        padding: 10px;
+        border-radius: 50%;
+    }
+
+    .footer-group li {
+        margin-bottom: 10px;
+        cursor: pointer;
+    }
+
+    .footer-group .followicon-content {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .footer-group h1 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+
+    .footer-group ul {
+        font-size: 1rem;
+        color: var(--font-color);
+        list-style: none;
+        margin-bottom: 10px;
+    }
+
+    .make-money-step button {
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        font-size: 1rem;
+        background-color: var(--button-color);
+        color: white;
+    }
+
+    .content-payment h2 {
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+    .content-payment img {
+        width: 50px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 900px) {
+    .contact {
+        background-color: var(--header-color);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 20px 20px;
+    }
+
+    .contact-inter {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding-bottom: 20px;
+    }
+
+    .contact-inter .customer-service-title {
+        border: none;
+    }
+
+    .contact .content-button button {
+        padding: 10px 40px;
+        border-radius: 10px;
+        border: none;
+        font-size: 1rem;
+        background-color: var(--button-color);
+        color: white;
+    }
+
+}
+
+@media (max-width: 700px) {
+    .contact {
+        background-color: var(--header-color);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 20px 20px;
+    }
+
+    .contact-inter {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding-bottom: 20px;
+    }
+
+    .contact-inter .customer-service-title {
+        border: none;
+        margin-bottom: 20px;
+    }
+
+    .contact-inter .content-assistance {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .customer-service-main {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .contact .content-button button {
+        padding: 10px 40px;
+        border-radius: 10px;
+        border: none;
+        font-size: 1rem;
+        background-color: var(--button-color);
+        color: white;
+    }
+
+    /* ----------------------------footer-body---------------- */
+    .footer-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 80px;
+        width: 100%;
+        height: 100%;
+    }
+
+    .footer-group {
+        margin: 20px 0;
+        width: 100%;
+    }
+}

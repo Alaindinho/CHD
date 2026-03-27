@@ -1,0 +1,749 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-cart: #a09d9d34;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+    --filter-color: #e3f2fd;
+    --filter-color1: #84c6f5;
+}
+
+.ProductSheet {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--filter-color);
+}
+
+.ProductSheetBody {
+    flex: 1;
+    position: relative;
+    margin: 0 200px;
+    margin-bottom: 200px;
+    top: 120px;
+    background-color: white;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    padding-bottom: 20px;
+
+}
+
+.ProductDetails-Content {
+    background-color: var(--filter-color);
+    width: 80%;
+}
+
+.ProductDetails {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.ProductImage {
+    background-color: antiquewhite;
+    width: 50%;
+}
+
+.ZoomImagePreview {
+    padding: 20px 50px;
+    width: auto;
+    height: 70vh;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.ZoomImagePreview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3vw;
+    border: 1px solid #ddd;
+    display: block;
+}
+
+
+.miniImage {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    cursor: pointer;
+    padding-bottom: 20px;
+}
+
+.imagePreviews {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.imagePreviews:hover {
+    scale: 1.05;
+}
+
+.imagePreviews img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+
+.MiniDescription {
+    width: 50%;
+    padding: 40px 0;
+}
+
+.MiniDescription .ProductName {
+    font-family: Montserrat, Helvetica, sans-serif;
+    padding: 10px;
+    font-size: 1.5rem;
+    text-transform: none;
+}
+
+.MiniDescription .productPrice {
+    font-family: Montserrat, Helvetica, sans-serif;
+    color: var(--header-color);
+    padding: 10px;
+    margin: 30px 20px;
+    font-size: 1.8rem;
+    border-top: 1px solid var(--font-color);
+    border-bottom: 1px solid var(--font-color);
+
+}
+
+.MiniDescription .descriptions-content {
+    padding: 0 20px;
+}
+
+.MiniDescription .descriptions-content span {
+    font-size: 1.2rem;
+}
+
+
+.MiniDescription .descriptions {
+    font-size: 1rem;
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    text-overflow: ellipsis;
+
+}
+
+.MiniDescription .addtocart {
+    padding: 0 20px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+}
+
+
+.addtocart button {
+    padding: 5px 10px;
+    border-radius: 5px;
+    width: auto;
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    text-transform: none;
+    margin-right: 10px;
+}
+
+.addtocart button span {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1rem;
+    text-transform: none;
+}
+
+.addtocart button:hover {
+    opacity: 0.7;
+    scale: 1.03;
+    transition: background-color 0.3s ease, opacity 0.3s ease, scale 0.3s ease;
+}
+
+
+.MiniDescription .garentie {
+    padding: 0 20px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.garentie-detail {
+    display: flex;
+    flex-direction: row;
+    margin: 5px 0;
+
+}
+
+.garentie-detail .icon {
+    color: var(--header-color);
+    margin-right: 10px;
+}
+
+.garentie .tag {
+    display: flex;
+    flex-direction: column;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.garentie .tag .tag1 {
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.garentie .tag .garentieDESC {
+    font-size: 0.8rem;
+    font-style: italic;
+    text-transform: none;
+}
+
+
+.menu-bloc {
+    display: flex;
+    flex-direction: row;
+    background-color: var(--header-color);
+}
+
+.menu-bloc .menuTitle {
+    font-family: Montserrat, Helvetica, sans-serif;
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.menu-bloc .menuTitle:hover {
+    cursor: pointer;
+}
+
+.ProductDescription-content {
+    padding: 20px;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.invitation {
+    /* background-color: #efbb20; */
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 20px;
+}
+
+.invitation .happy {
+    background-color: #1CF0D7;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 20px;
+}
+
+.invitation .happy img {
+    width: 100%;
+}
+
+.invitation .stap {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: var(--filter-color1);
+    overflow: hidden;
+}
+
+.stap-content {
+    padding: 20px 20px;
+}
+
+.stap-content h1 {
+    text-transform: none;
+    text-align: center;
+    color: white;
+}
+
+.stap-content .stap-body {
+    display: flex;
+    flex-direction: column;
+    margin: 40px 0;
+    gap: 20px;
+    color: white;
+}
+
+.stap-content .stapNum {
+    font-size: 4rem;
+    padding: 0 10px;
+}
+
+.stap-content .stap1 {
+    display: flex;
+    flex-direction: row;
+}
+
+.stap-content .stap2 {
+    display: flex;
+    flex-direction: row;
+    padding-left: 20px;
+}
+
+.stap-content .stap3 {
+    display: flex;
+    flex-direction: row;
+}
+
+.stap-body .text span,
+.stap-body h2 {
+    text-transform: none;
+}
+
+.invitation .stap button {
+    /* position: absolute; */
+    font-size: 1.5rem;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: var(--heading-color);
+    color: white;
+    text-transform: none;
+    z-index: 1000;
+
+}
+
+.invitation .stap button:hover {
+    scale: 1.05;
+}
+
+.invitation .stap img {
+    width: 100%;
+}
+
+.invitation .motivation {
+    position: relative;
+    width: 100%;
+    margin: 20px 0;
+    border-radius: 20px;
+    background-color: blueviolet;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.invitation .motivation button {
+    /* position: absolute; */
+    font-size: 1.5rem;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: var(--heading-color);
+    color: white;
+    text-transform: none;
+    z-index: 1000;
+
+}
+
+.invitation .motivation button:hover {
+    scale: 1.05;
+}
+
+.invitation .motivation img {
+    width: 100%;
+}
+
+
+.ProductDetails-Content .categorietitle .label {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: white;
+}
+
+.ProductDetails-Content .categorietitle button {
+    color: var(--header-color);
+    font-size: 1rem;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+.ProductDetails-Content .categorietitle button:hover {
+    cursor: pointer;
+    scale: 1.1;
+    background-color: var(--button-color);
+    color: white;
+}
+
+.ProductDetails-Content .categorietitle {
+    background-color: var(--header-color);
+    padding: 5px 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+
+.ProductSheet .swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: transparent;
+
+    /* Center slide text vertically */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ProductSheet .swiper-slide {
+    background-size: cover;
+    background-position: center;
+}
+
+.ProductSheet-mySwiper2 {
+    height: 100%;
+    width: 100%;
+}
+
+.ProductSheet-mySwiper {
+    width: 60%;
+    height: 20%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.ProductSheet-mySwiper .swiper-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    transition-property: transform;
+    transition-timing-function: f;
+    box-sizing: content-box;
+}
+
+.ProductSheet-mySwiper .swiper-slide {
+    width: 25%;
+    height: 100%;
+    padding: 0;
+    opacity: 1;
+}
+
+.ProductSheet-mySwiper .swiper-slide-thumb-active {
+    opacity: 1;
+}
+
+.ProductSheet-mySwiper .swiper-slide-thumb-active img {
+    border: 4px solid #1CF0D7;
+    padding: 0;
+}
+
+
+
+
+
+
+
+
+@media screen and (max-width: 1650px) {
+    .ProductSheet-mySwiper {
+        width: 70%;
+    }
+
+    .ProductSheetBody {
+        flex: 1;
+        position: relative;
+        margin: 0 100px;
+        margin-bottom: -80px;
+        top: 120px;
+        display: flex;
+        flex-direction: row;
+
+    }
+
+    .ProductDetails-Content {
+        background-color: var(--filter-color);
+        width: 75%;
+    }
+
+    .invitation {
+        /* background-color: #efbb20; */
+        width: 25%;
+        display: flex;
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .ZoomImagePreview {
+        padding: 20px 20px;
+        height: 65vh;
+    }
+
+    .ZoomImagePreview img {
+        border-radius: 20px;
+    }
+
+    /* ----------------mini Image------------ */
+    .imagePreviews {
+        position: relative;
+        width: 80px;
+        height: 80px;
+    }
+
+    /* ----------------mini description------------ */
+
+    .MiniDescription .productPrice {
+        margin: 20px 20px;
+        font-size: 1.5rem;
+    }
+
+    .MiniDescription .descriptions-content span {
+        font-size: 1rem;
+    }
+
+
+    /* ----------------menu description------------ */
+    .menu-bloc .menuTitle {
+        font-size: 1.3rem;
+    }
+
+    /* ----------------Stap------------ */
+
+    .stap-content h1 {
+        font-size: 1.4rem;
+    }
+
+
+    .stap-content .stapNum {
+        font-size: 3rem;
+        padding: 0 10px;
+    }
+
+    .stap-content .stap1 {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stap-content .stap2 {
+        display: flex;
+        flex-direction: column;
+        padding-left: 0px;
+    }
+
+    .stap-content .stap3 {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stap-content .stap1 h2,
+    .stap-content .stap2 h2,
+    .stap-content .stap3 h2 {
+        font-size: 1.2rem;
+    }
+
+
+    .invitation .stap button {
+        font-size: 1.3rem;
+    }
+
+    .invitation .motivation button {
+        font-size: 1.3rem;
+    }
+}
+
+@media screen and (max-width: 1550px) {
+    .ProductSheetBody {
+        flex: 1;
+        position: relative;
+        margin: 0 30px;
+        margin-bottom: -80px;
+        top: 120px;
+
+    }
+
+}
+
+@media screen and (max-width: 1000px) {
+    .ProductSheet-mySwiper {
+        width: 80%;
+    }
+
+    .ProductSheetBody {
+        flex-direction: column;
+    }
+
+    .ProductDetails-Content {
+        background-color: var(--filter-color);
+        width: 100%;
+    }
+
+    .invitation {
+        /* background-color: #efbb20; */
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        padding: 20px 20px;
+        gap: 20px;
+    }
+
+    .stap-content .stap-body {
+        display: flex;
+        flex-direction: column;
+        margin: 40px 0;
+        gap: 10px;
+        color: white;
+    }
+
+    .invitation .stap {
+        width: 70%;
+    }
+
+    .invitation-image {
+        display: flex;
+        flex-direction: column;
+        align-items: self-start;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 30%;
+    }
+
+    .invitation .happy {
+        background-color: #1CF0D7;
+        width: 100%;
+        margin-top: 20px;
+        border-radius: 20px;
+    }
+
+    .invitation .motivation {
+        position: relative;
+        width: 100%;
+        margin: 20px 0;
+        border-radius: 20px;
+        background-color: blueviolet;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .ProductDetails-Content .categorietitle {
+        background-color: var(--header-color);
+        padding: 5px 20px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .ProductDetails-Content .categorietitle .label {
+        font-size: 1rem;
+        font-weight: 300;
+        color: white;
+    }
+
+    .ProductDetails-Content .categorietitle button {
+        color: var(--header-color);
+        font-size: 1rem;
+        padding: 5px;
+        border-radius: 10px;
+        border: none;
+    }
+
+
+}
+
+@media screen and (max-width: 900px) {
+    .ProductSheet-mySwiper {
+        width: 90%;
+    }
+
+    .ProductSheetBody {
+        margin: 0 0px;
+        margin-bottom: 100px;
+        top: 80px;
+
+    }
+
+    .ProductDetails {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    .MiniDescription {
+        /* background-color: aqua; */
+        width: 100%;
+        padding: 40px 0;
+        /* background-color: #9c9c9c; */
+
+    }
+
+    .MiniDescription .ProductName {
+        font-size: 1.3rem;
+    }
+
+    .ProductImage {
+        background-color: antiquewhite;
+        width: 100%;
+    }
+
+    .ZoomImagePreview {
+        padding: 20px 10px;
+        /* height: 65vh; */
+    }
+
+    .invitation {
+        /* background-color: #efbb20; */
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 20px;
+        gap: 20px;
+    }
+
+    .invitation-image {
+        display: flex;
+        flex-direction: column;
+        align-items: self-start;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 350px;
+    }
+
+    .invitation .stap {
+        width: 350px;
+    }
+
+    .menu-bloc .menuTitle {
+        font-size: 1rem;
+    }
+}

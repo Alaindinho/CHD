@@ -1,0 +1,918 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Cookie&display=swap'); */
+:root {
+    --font-color: #9c9c9c;
+    --font-cart: #a09d9d34;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --header-color2: #0aa0a8;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+    --filter-color: #e3f2fd;
+}
+
+.CartPage {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Assure que la page occupe toute la hauteur de la fenêtre */
+}
+
+.CartPageBody {
+    flex: 1;
+    /* prend tout l'espace dispo pour pousser le footer en bas */
+    position: relative;
+    padding-bottom: 200px;
+}
+
+.CartPage .categoryContent {
+    position: relative;
+    /* height: 100vh; */
+    top: 168px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 100px 200px;
+    background-color: var(--filter-color);
+}
+
+.CartPagecontent {
+    /*  Permet au contenu de prendre tout l'espace disponible */
+    /* flex: 1;  */
+    display: flex;
+    flex-direction: row;
+    align-items: self-start;
+    justify-content: center;
+    background-color: var(--font-cart);
+    /* height: 700px; */
+    width: 100%;
+    padding-top: 250px;
+}
+
+.CartPageProductContent {
+    /* background-color: blue; */
+    height: 100%;
+    width: 50%;
+    padding: 20px;
+    margin-right: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* .CartPageProductContent .cart-title {
+    background-color: var(--font-color);
+    margin-bottom: 10px;
+    padding: 20px 10px;
+} */
+
+.cartempty {
+    color: var(--header-color);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+.cartempty h1 {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 2rem;
+    text-transform: none;
+}
+
+.cartempty p {
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+
+
+
+.cartempty .magazin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    width: 100%;
+    min-width: 140px;
+    /* Empêche le bouton de rétrécir */
+    height: 40px;
+    font-size: 14px;
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    position: relative;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.cartempty .magazin:disabled {
+    opacity: 0.7;
+}
+
+.cartempty .btn-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cartempty .btn-text span{
+    white-space: nowrap;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+/* Réserve toujours la place du loader même s’il est vide */
+.cartempty .btn-loader {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cartcount-content {
+    margin-bottom: 10px;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cartcount-content span {
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+
+.cartcount-content .magazin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    width: 100%;
+    min-width: 140px;
+    /* Empêche le bouton de rétrécir */
+    height: 40px;
+    font-size: 14px;
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+    border-radius: 20px;
+    position: relative;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    margin-bottom: 20px;
+    text-transform: none;
+
+}
+
+/* .cartcount-content button {
+    padding: 15px 50px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+    background-color: var(--header-color);
+    color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+} */
+
+.cartcount-content .magazin:hover {
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.CartPageProduct {
+    display: flex;
+    flex-direction: row;
+    height: 250px;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.CartPageImage {
+    /* background-color: aquamarine; */
+    width: 300px;
+
+}
+
+.CartPageImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.CartPageDescription {
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+    justify-content: flex-start;
+    background-color: white;
+    width: 100%;
+    padding: 10px;
+}
+
+.CartPageProductname {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    /* background-color: #09757A; */
+    margin-bottom: 20px;
+}
+
+.CartPageProductname .Productprix {
+    width: 20%;
+    height: 40px;
+    /* padding: 3px 0; */
+    /* background-color: #d7f3f5; */
+    font-size: 1.5rem;
+    font-weight: bold;
+    background-color: var(--font-cart);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.CartPageProductname .Productname {
+    font-family: Montserrat, Helvetica, sans-serif;
+    width: 80%;
+    /* background-color: #9c9c9c; */
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: none;
+
+    display: -webkit-box;
+    /* Utiliser un conteneur flexible */
+    -webkit-box-orient: vertical;
+    /* Orientation verticale */
+    overflow: hidden;
+    /* Cacher le texte débordant */
+    -webkit-line-clamp: 2;
+    /* Limiter à 2 lignes */
+    line-clamp: 2;
+    /* Limiter à 2 lignes (pour les navigateurs qui le supportent) */
+    text-overflow: ellipsis;
+    /* Ajouter des points de suspension (...) pour indiquer qu'il y a plus de texte */
+
+}
+
+.CartPageProductDesc {
+    /* background-color: #2c353d; */
+    width: 100%;
+    max-height: 110px;
+    overflow: auto;
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+
+}
+
+
+.CartPageProductQte {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    /* background-color: rgb(178, 178, 236); */
+    margin-top: auto;
+}
+
+.btn-qte-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 40px;
+    width: auto;
+}
+
+.btn-qte-content input {
+    text-align: center;
+    width: 50px;
+    height: 100%;
+    font-size: 1.5rem;
+    border: none;
+}
+
+.btn-qte {
+    height: 100%;
+    padding: 0 10px;
+    text-align: center;
+    border: none;
+    background-color: var(--font-cart);
+}
+
+#trash {
+    font-size: 1.5rem;
+    margin-left: 5px;
+    border-radius: 7px;
+    color: red;
+    /* background-color: var(--font-color); */
+}
+
+.btn-qte:hover {
+    cursor: pointer;
+    scale: 1.1;
+}
+
+#plus {
+    border-radius: 0 10px 10px 0;
+    /* background-color: var(--font-color); */
+    font-size: 2rem;
+}
+
+#moin {
+    border-radius: 10px 0 0 10px;
+    /* background-color: var(--font-color); */
+    font-size: 2rem;
+}
+
+/* Masque les flèches sur les navigateurs basés sur Webkit (Chrome, Safari) */
+.btn-qte-content input[type="number"]::-webkit-outer-spin-button,
+.btn-qte-content input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Masque les flèches sur Firefox */
+.btn-qte-content input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Désactive la fonctionnalité d'incrémentation/décrémentation sur Edge */
+.btn-qte-content input[type="number"]::-ms-clear {
+    display: none;
+}
+
+.prixQte {
+    background-color: var(--button-color);
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+}
+
+.paymentlogo img {
+    width: 80px;
+    height: 40px;
+}
+
+
+
+.CartPagePay {
+    /* background-color: blueviolet; */
+    height: 100%;
+    max-width: 40rem;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.validecart {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 2px solid var(--primar-color);
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+    background-color: var(--header-color2);
+    /* background-color: blueviolet; */
+    color: white;
+}
+
+.validecart h1 {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1.5rem;
+}
+
+.validecart .cartdetail {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.validecart .cartdetail span {
+    font-size: 1rem;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+/* 
+.validecart button span {
+    text-transform: none;
+}
+
+.validecart button .btnloading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.validecart button {
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 1rem;
+    border: none;
+    background-color: var(--button-color);
+    color: white;
+
+
+}
+
+.validecart button:hover {
+    background-color: var(--header-color);
+    cursor: pointer;
+} */
+
+
+.validecart .Btn_validecart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    width: 100%;
+    min-width: 140px;
+    /* Empêche le bouton de rétrécir */
+    height: 40px;
+    font-size: 14px;
+    background-color: var(--header-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    position: relative;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.validecart .Btn_validecart:disabled {
+    opacity: 0.7;
+}
+
+.validecart .btn-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.validecart .btn-text {
+    white-space: nowrap;
+    text-transform: none;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+/* Réserve toujours la place du loader même s’il est vide */
+.validecart .btn-loader {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.validecart fieldset {
+    padding: 20px;
+    color: white;
+}
+
+.validecart fieldset legend {
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+}
+
+.Cartcategories {
+    width: 100%;
+    padding: 0px 200px;
+}
+
+.Cartcategoriegroup {
+    width: 100%;
+    margin-bottom: 20px;
+    /* background-color: #9c9c9c; */
+}
+
+.Cartcategoriegroup h1 span {
+    font-size: 1.5rem;
+    font-weight: 300;
+    /* color: white; */
+}
+
+
+
+.Cartcategorietitle {
+    background-color: var(--header-color);
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.Cartcategorietitle span {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1.5rem;
+    color: white;
+    text-transform: none;
+}
+
+.Cartcategorietitle button {
+    padding: 5px 10px;
+    border-radius: 5px;
+    width: auto;
+    background-color: var(--button-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    text-transform: none;
+}
+
+.Cartcategorietitle button span {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1rem;
+    text-transform: none;
+}
+
+.Cartcategorietitle button:hover {
+    opacity: 0.7;
+    scale: 1.03;
+    transition: background-color 0.3s ease, opacity 0.3s ease, scale 0.3s ease;
+}
+
+
+.CartPageFooter {
+    margin-top: auto;
+    /* Force le footer à se positionner en bas */
+}
+
+.cartempty button .btnloading {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+
+
+
+
+
+
+
+
+@media (max-width: 1700px) {
+    /* .CartPageProductContent .cart-title {
+        font-size: 1vw;
+    } */
+
+    .cartcount-content span {
+        font-size: 1.8rem;
+    }
+
+    .cartempty {
+        color: var(--header-color);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 50px;
+    }
+
+    .cartempty h1 {
+        font-size: 3vw;
+    }
+
+    .cartempty p {
+        margin-bottom: 20px;
+        font-size: 1.3vw;
+    }
+
+ 
+
+    .CartPageProduct {
+        display: flex;
+        flex-direction: row;
+        height: 200px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 30px;
+    }
+
+    .btn-qte-content {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        height: 35px;
+        width: auto;
+    }
+
+    .btn-qte-content input {
+        text-align: center;
+        width: 50px;
+        height: 100%;
+        font-size: 1.3rem;
+        border: none;
+    }
+
+    .btn-qte {
+        height: 100%;
+        padding: 0 7px;
+        text-align: center;
+        border: none;
+        background-color: var(--font-cart);
+    }
+
+    #trash {
+        font-size: 1.2rem;
+        margin-left: 5px;
+        border-radius: 7px;
+        color: red;
+    }
+
+    .btn-qte:hover {
+        cursor: pointer;
+        scale: 1.1;
+    }
+
+    #plus {
+        border-radius: 0 10px 10px 0;
+        font-size: 1.7rem;
+    }
+
+    #moin {
+        border-radius: 10px 0 0 10px;
+        font-size: 1.7rem;
+    }
+
+}
+
+@media (max-width: 1400px) {
+    .CartPage .categoryContent {
+        padding: 100px 50px;
+    }
+
+    .CartPagecontent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--font-cart);
+        width: 100%;
+        padding-top: 250px;
+    }
+
+    .CartPageProductContent {
+        /* background-color: blue; */
+        height: 100%;
+        width: 100%;
+        padding: 20px;
+        margin: 0 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .CartPagePay {
+        /* background-color: blueviolet; */
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .Cartcategories {
+        padding: 0px 2px;
+    }
+
+
+    .Cartcategorietitle {
+        background-color: var(--header-color);
+        padding: 5px 5px;
+        margin: 0 5px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .Cartcategoriegroup h1 span {
+        font-size: 1rem;
+        font-weight: 300;
+        color: white;
+    }
+
+    .Cartcategorietitle button {
+        color: var(--navbar-color);
+        font-size: .8rem;
+        padding: 5px;
+        border-radius: 5px;
+        border: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .CartPage .categoryContent {
+        padding: 50px 0px;
+    }
+
+    .CartPagecontent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--font-cart);
+        width: 100%;
+        padding-top: 200px;
+    }
+
+    .CartPageProductContent {
+        /* background-color: blue; */
+        height: 100%;
+        width: 100%;
+        padding: 5px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .btn-qte-content {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        height: 25px;
+        width: auto;
+    }
+
+    .btn-qte-content input {
+        text-align: center;
+        width: 40px;
+        height: 100%;
+        font-size: 1rem;
+        border: none;
+    }
+
+    #trash {
+        font-size: 1.2rem;
+        margin-left: 5px;
+        border-radius: 3px;
+        color: red;
+    }
+
+    #plus {
+        border-radius: 0 5px 5px 0;
+        font-size: 1.3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #moin {
+        border-radius: 5px 0 0 5px;
+        font-size: 1.3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .prixQte {
+        height: 25px;
+        padding: 5px;
+        border-radius: 5px;
+        font-size: .8rem;
+
+    }
+
+    .cartcount-content {
+        margin-top: 20px;
+    }
+
+
+    .CartPagePay {
+        position: sticky;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+    }
+
+    .CartPageProductDesc {
+        display: none;
+        margin-bottom: 10px;
+
+    }
+
+    .CartPageProduct {
+        display: flex;
+        flex-direction: row;
+        height: 120px;
+        box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 15px 5px;
+
+    }
+
+    .CartPageImage {
+        width: 150px;
+    }
+
+    .CartPageImage img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .CartPageProductname .Productname {
+        width: 75%;
+        /* background-color: #9c9c9c; */
+        text-align: left;
+        font-size: .8rem;
+        font-weight: bold;
+    }
+
+    .CartPageProductname .Productprix {
+        height: 30px;
+        width: 25%;
+        font-size: 1rem;
+        background-color: var(--font-cart);
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    .cartempty h1 {
+        font-size: 1.2rem;
+    }
+
+    .cartempty p {
+        margin-bottom: 20px;
+        font-size: .5rem;
+    }
+
+    .paymentlogo img {
+        width: 65px;
+        height: 30px;
+    }
+
+    .validecart {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: none;
+        /* border: 2px solid var(--primar-color); */
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
+        margin-bottom: 10px;
+    }
+
+    /* .validecart button {
+        margin: 20px 0;
+        padding: 15px;
+        border-radius: 15px;
+        font-size: 1rem;
+        border: none;
+        background-color: var(--button-color);
+        color: white;
+    } */
+
+    
+    .validecart fieldset {
+        padding: 10px;
+    }
+
+    .validecart .cartdetail {
+        margin: 10px 0;
+        font-size: 1.3rem;
+    }
+
+}

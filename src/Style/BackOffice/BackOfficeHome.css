@@ -1,0 +1,346 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+.backOffice {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* ---------------------Menu Content---------------------------------------------- */
+.MenuContent {
+    background-color: antiquewhite;
+    width: 80%;
+    min-height: 100vh;
+    margin-left: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.MenuContentTitle {
+    position: fixed;
+    background-color: var(--header-color);
+    width: 80%;
+    height: 10vh;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 1px solid var(--font-color1);
+    z-index: 10;
+}
+
+
+.MenuContentTitle .notification .notificationcomp {
+    position: relative;
+    cursor: pointer;
+    color: white;
+    font-size: 1.5rem;
+}
+
+
+.notificationcomp .Order-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #ffa94d;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 5px;
+    font-size: .7rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.iconMenuBackoffice {
+    display: none;
+}
+
+.MenuContentTitle .notification:hover {
+    cursor: pointer;
+}
+
+.notificationPhone {
+    display: none;
+}
+
+.profilIcon {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.profilIcon:hover {
+    cursor: pointer;
+}
+
+.profil-logo {
+    background-color: white;
+    padding: 15px 5px 1px 5px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+}
+
+.profil-logo img {
+    width: 40px;
+}
+
+.MenuContentBody {
+    background-color: white;
+    /* background-color: brown; */
+    margin-top: 10vh;
+    height: auto;
+    padding: 20px;
+
+}
+
+.MenuContentBody p {
+    float: right;
+}
+
+/* ---------------------Menu Blog---------------------------------------------- */
+.backOfficeMenu {
+    position: fixed;
+    background-color: aquamarine;
+    width: 20%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+}
+
+.Menulogo {
+    background-color: var(--header-color);
+    height: 10vh;
+    width: 100%;
+    padding: 15px;
+}
+
+.Menulogo img {
+    height: 100%;
+}
+
+.userName {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+
+.MenulogoPhone {
+    display: none;
+}
+
+.Menulist {
+    background-color: var(--header-color);
+    width: 100%;
+    padding: 30px 0;
+    height: 85vh;
+    overflow: auto;
+}
+
+.Menulist::-webkit-scrollbar {
+    width: 5px;
+    /* background-color: antiquewhite; */
+    /* Largeur de la scrollbar */
+}
+
+.Menulist .menu {
+    background-color: transparent;
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1px solid #12959c;
+    color: white;
+    font-size: .8rem;
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+}
+
+.Menulist .menufocus {
+    background-color: var(--primar-color);
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1px solid #12959c;
+    color: var(--heading-color);
+    font-size: .8rem;
+    font-family: Montserrat, Helvetica, sans-serif;
+    text-transform: none;
+}
+
+.Menulist .menu:hover {
+    background-color: var(--primar-color);
+    cursor: pointer;
+    color: var(--heading-color);
+}
+
+.Menulist li .Menulisticon {
+    padding-right: 10px;
+    font-size: 1rem;
+    /* color: var(--font-color1); */
+}
+
+.menudeconnexion {
+    background-color: red;
+    color: white;
+    margin-top: auto;
+    width: 100%;
+    height: 5vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 20px;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.menudeconnexion:hover {
+    background-color: rgb(247, 114, 114);
+    cursor: pointer;
+}
+
+.menudeconnexion .iconOut {
+    padding-right: 10px;
+    font-size: 1rem;
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 1400px) {
+    .backOfficeMenu {
+        margin-top: 10vh;
+        width: 80%;
+        transition: transform 0.3s ease-in-out;
+        transform: translateX(0);
+
+        z-index: 3;
+    }
+
+    .Menulogo {
+        display: none;
+    }
+
+    .backOfficeMenu {
+        position: fixed;
+        height: 90vh;
+
+    }
+
+    .backOfficeMenuclose {
+        position: fixed;
+        /* background-color: aquamarine; */
+        width: 80%;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        transition: transform 0.3s ease-in-out;
+        transform: translateX(-102%);
+    }
+
+    .MenuContent {
+        background-color: antiquewhite;
+        width: 100%;
+        min-height: 100vh;
+        margin-left: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        z-index: 2;
+    }
+
+    .MenuContentTitle {
+        width: 100%;
+    }
+
+    .MenulogoPhone {
+        display: initial;
+    }
+
+    .notificationPhone {
+        display: initial;
+        position: relative;
+        cursor: pointer;
+        color: white;
+        font-size: 1.8rem;
+    }
+
+    .notificationPhone .Order-count {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background-color: #ffa94d;
+        color: white;
+        border-radius: 50%;
+        padding: 4px 5px;
+        font-size: 0.9rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .notificationcomp {
+        display: none;
+    }
+
+    .MenulogoPhone img {
+        width: 70px;
+    }
+
+    .profil-logo {
+        padding: 10px 1px 0px 1px;
+    }
+
+    .profil-logo img {
+        width: 50px;
+    }
+
+    .userName {
+        display: none;
+    }
+
+    .iconMenuBackoffice {
+        display: initial;
+        margin-right: 10px;
+        color: white;
+        cursor: pointer;
+        font-size: 2rem;
+        /* color: var(--button-color); */
+    }
+
+}
+
+
+@media (max-width: 900px) {}

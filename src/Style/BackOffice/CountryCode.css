@@ -1,0 +1,10 @@
+.countrieCode{
+    display: flex;
+    flex-direction: row;
+    border-right: 1px solid var(--font-color);
+    padding: 0 5px;
+    height: 80%;
+}
+.countrieCode select{
+    border: none;
+}

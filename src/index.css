@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Cookie&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --font-color: #9c9c9c;
+  --heading-color: #2c353d;
+  --header-color: #09757A;
+  --primar-color: #1CF0D7;
+  --navbar-color: #2c353d;
+  --button-color: #efbb20;
+}
+
+/* :root {
+  --system-zoom: 1;
+}*/
+
+/* Annuler l’effet du zoom navigateur ou Windows scaling */
+/* html {
+  transform: scale(calc(1 / var(--system-zoom)));
+  transform-origin: 0 0;
+  width: calc(100% * var(--system-zoom));
+  height: calc(100% * var(--system-zoom));
+}  */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    box-sizing: border-box;
+    transition: .2s;
+    text-transform: capitalize;
+    transition: all .2s linear;
+    text-decoration: none;
+    font-family: 'Noto Sans  Mono', monospace;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+body::-webkit-scrollbar {
+  width: 5px; /* Largeur de la scrollbar */
+  }
+
+ 

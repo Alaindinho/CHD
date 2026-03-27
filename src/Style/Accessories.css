@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&display=swap');
+
+:root {
+    --font-color: #9c9c9c;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+}
+
+.Accessories-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* align-items: center; */
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.AccessoriesProduct-title {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.AccessoriesProduct-title h1 {
+    color: var(--navbar-color);
+    font-size: 2.5rem;
+    /* font-weight: 300; */
+    font-family: "Charmonman", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.AccessoriesProduct-title h2 {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--header-color);
+}
+
+.charmonman-regular {
+    font-family: "Charmonman", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.charmonman-bold {
+    font-family: "Charmonman", serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.AccessoriesProduct-title .hr {
+    width: 80%;
+    background-color: var(--primar-color);
+    height: 3px;
+    margin: 0 auto;
+    margin-top: 1rem;
+}
+
+.Accessories {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.Accessories_product_content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background-color: var(--primar-color);
+    height: 25rem;
+    padding: 2rem;
+}
+
+.Accessories-content-prix {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+
+
+
+.btn-more button {
+  padding: 5px 10px;
+  border-radius: 5px;
+  width: auto;
+  background-color: var(--button-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  text-transform: none;
+}
+
+.btn-more button span {
+  font-family: Montserrat, Helvetica, sans-serif;
+  font-size: 1rem;
+  text-transform: none;
+}
+
+.btn-more button:hover {
+  opacity: 0.7;
+  scale: 1.03;
+  transition: background-color 0.3s ease, opacity 0.3s ease, scale 0.3s ease;
+}
+
+.Accessories_product {
+    position: relative;
+    display: grid;
+    align-items: self-start;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    height: 100%;
+}
+
+.Accessories .inner-Accessories_product {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    height: 100%;
+    width: 100%;
+}
+
+.Accessories .AccessoriesProduct-description {
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.AccessoriesProduct-description .description {
+    font-family: Montserrat, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    display: -webkit-box;
+    /* Utiliser un conteneur flexible */
+    -webkit-box-orient: vertical;
+    /* Orientation verticale */
+    overflow: hidden;
+    /* Cacher le texte débordant */
+    -webkit-line-clamp: 3;
+    /* Limiter à 2 lignes */
+    line-clamp: 3;
+    /* Limiter à 2 lignes (pour les navigateurs qui le supportent) */
+    text-overflow: ellipsis;
+    /* Ajouter des points de suspension (...) pour indiquer qu'il y a plus de texte */
+}
+
+.Accessories_product-image {
+    width: 5rem;
+    height: 5rem;
+}
+
+.Accessories_product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid var(--header-color);
+}
+
+.Accessories_product-image img:hover {
+    scale: 1.05;
+    cursor: pointer;
+}
+
+.Swiper_Accessories {
+    position: relative;
+    background-color: aqua;
+    height: 25rem;
+    width: 25rem;
+}
+
+
+
+
+
+
+
+
+@media (max-width: 1300px) {
+    .Accessories-content {
+        margin: 20px 20px;
+    }
+
+    .Accessories {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .Accessories_product {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* .Swiper_Accessories {
+        height: 30rem;
+        width: 30rem;
+    } */
+    .Swiper_Accessories {
+        display: none;
+    }
+
+    .Accessories_product_content {
+        height: auto;
+    }
+}
+
+
+@media (max-width: 900px) {
+    .Accessories_product {
+        position: relative;
+        display: grid;
+        align-items: self-start;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        height: 100%;
+    }
+
+    .AccessoriesProduct-title h1 {
+        color: var(--navbar-color);
+        font-size: 1rem;
+        /* font-weight: 300; */
+        font-family: "Charmonman", serif;
+        font-weight: 400;
+        font-style: normal;
+        margin: 0 5px;
+    }
+
+    .AccessoriesProduct-title h2 {
+        color: var(--navbar-color);
+        font-size: 1rem;
+        font-weight: 300;
+        color: var(--header-color);
+        margin: 0 5px;
+    }
+}
+
+@media (max-width: 700px) {
+    .Accessories-content {
+        margin: 20px 0px;
+    }
+
+   
+
+    .Swiper_Accessories {
+        display: initial;
+        height: 25rem;
+        width: 30rem;
+        border-radius: 20px 20px 0 0;
+        overflow: hidden;
+    }
+
+    .Accessories_product_content {
+        width: auto;
+        border-radius: 0 0 20px 20px;
+        padding: 10px;
+    }
+
+
+}

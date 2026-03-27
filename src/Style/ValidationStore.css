@@ -1,0 +1,121 @@
+:root {
+    --font-color: #9c9c9c;
+    --font-color1: #e7e7e7ab;
+    --font-color2: #c4c3c3ab;
+    --heading-color: #2c353d;
+    --header-color: #09757A;
+    --primar-color: #1CF0D7;
+    --navbar-color: #2c353d;
+    --button-color: #efbb20;
+    --filter-color: #e3f2fd;
+}
+
+.ValidationStore {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* gap: 20px; */
+    padding: 40px 40px 0 40px;
+    min-height: 70vh;
+    background-color: var(--filter-color);
+    margin-bottom: 0;
+}
+
+.ValidationStore-search {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: var(--font-color2);
+    width: 100%;
+    padding: 20px 0px 100px 0;
+    gap: 20px;
+}
+
+.content-search-input {
+    position: relative;
+    z-index: 1;
+
+}
+
+.content-search-product {
+    position: relative;
+    /* z-index: 1; */
+}
+
+.searchProduct-content {
+    position: relative;
+    background-color: white;
+    width: 100%;
+    height: 30vh;
+    border-radius: 50px 50px 0 0;
+    overflow: hidden;
+    background: url('../Assetes/basket2.jpg')center/cover no-repeat;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.searchProduct-content h1 {
+    text-transform: uppercase;
+    font-size: 3vw;
+    font-family: Montserrat, Helvetica, sans-serif;
+}
+
+.searchProduct-content span {
+    text-transform: none;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 2vw;
+}
+
+.searchProduct-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    /* noir transparent */
+    z-index: 0;
+}
+
+.searchProduct-content>* {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 900px) {
+    .content-search-input {
+        width: 100%;
+
+    }
+
+    .ValidationStore {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        /* gap: 20px; */
+        padding: 20px 20px 0 20px;
+        min-height: 70vh;
+        background-color: var(--filter-color);
+        margin-bottom: 0;
+    }
+
+    .ValidationStore-search {
+        padding: 50px 0;
+    }
+
+    .searchProduct-content h1 {
+        font-size: 1.2rem;
+    }
+
+    .searchProduct-content span {
+        font-size: 0.8rem;
+    }
+}
